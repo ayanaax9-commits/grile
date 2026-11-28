@@ -283,6 +283,7 @@ $("next").onclick = () => {
 
 // ---------- 3. Rezultate ----------
 function finish() {
+  test.alegeri = test.alegeri.map(a => a || []);
   if (test.reluat) localStorage.removeItem(KEY_IN_CURS);
   const istoric = load(KEY_ISTORIC, []);
   const ts = Date.now();
