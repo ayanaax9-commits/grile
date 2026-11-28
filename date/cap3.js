@@ -256,7 +256,7 @@ adaugaIntrebari("cap3", "Țesutul nervos. Organizarea sistemului nervos",
     "id": "cap3_22",
     "text": "Selectați afirmațiile adevărate cu privire la celulele gliale:",
     "raspunsuri": [
-      "Microgliile pot fagocita microorganismele, dacă acestea din urmă au pătruns în țesutul 23. nervos",
+      "Microgliile pot fagocita microorganismele, dacă acestea din urmă au pătruns în țesutul nervos",
       "Astrocitele au prelungiri care le conferă o formă patrulateră",
       "Celulele gliale se regăsesc atât în structura organelor sistemului nervos central, cât și a organelor sistemului nervos periferic",
       "Celulele Schwann sintetizează teaca de mielină care acoperă prelungirile neuronilor din sistemul nervos periferic",
@@ -338,10 +338,10 @@ adaugaIntrebari("cap3", "Țesutul nervos. Organizarea sistemului nervos",
   },
   {
     "id": "cap3_29",
-    "text": "Din punct de vedere structural, neuronii pot fi: 0.",
+    "text": "Din punct de vedere structural, neuronii pot fi:",
     "raspunsuri": [
       "Neuroni bipolari — numeroase prelungiri scurte",
-      "Neuroni pseudounipolari — o singură prelungire, care ulterior se ramifică, rezultând 0 dendrită și un axon",
+      "Neuroni pseudounipolari — o singură prelungire, care ulterior se ramifică, rezultând o dendrită și un axon",
       "Neuroni multipolari — cu un axon și o singură dendrită, ambele ramificate",
       "Neuroni multipolari — cu numeroase prelungiri scurte (dendrite) și o prelungire lungă",
       "Neuroni bipolari — cu doi axoni, unul aferent și altul eferent"
@@ -2187,7 +2187,7 @@ adaugaIntrebari("cap3", "Țesutul nervos. Organizarea sistemului nervos",
   },
   {
     "id": "cap3_183",
-    "text": "Studiați enunțurile de mai jos, notate cu cifre de la 1 la 5. Selectați răspunsurile corecte astfel: A — dacă 1 și 3 se referă la conținutul ventriculilor; B dacă 1 și 3 sunt adevărate; C dacă 2 este o afirmație falsă; D — dacă 4 și 5 descriu caracteristici anatomice ale ventriculilor; E — dacă 5 este o afirmație falsă.",
+    "text": "Studiați enunțurile de mai jos, notate cu cifre de la 1 la 5. Selectați răspunsurile corecte astfel: A — dacă enunțurile 3 şi 4 sunt adevărate și se referă la nervii spinali; B — dacă enunţurile 1 şi 2 sunt false; C — dacă enunțurile 1 și 4 sunt false; D — dacă 1 şi 2 sunt adevărate și E — dacă 2 și 5 sunt adevărate și descriu nervi cranieni.",
     "imagine": "img/cap3_183.png",
     "raspunsuri": [
       "A",
