@@ -1193,7 +1193,7 @@ adaugaIntrebari("cap2", "Țesuturi. Sistemul tegumentar",
   {
     "id": "cap2_100",
     "text": "Citiți enumerările de mai jos notate cu cifre de la 1 la 5. Selectați la răspunsuri litera A dacă 1 și 3 conțin exemple de țesuturi epiteliale, litera B dacă 2 și 4 conțin doar exemple de țesuturi epiteliale, litera C dacă 1 și 3 conțin exemple de țesuturi cu un singur strat de celule, litera D dacă 5 conține exemple de glande exocrine, litera E dacă 4 conține doar exemple de țesuturi conjunctive:",
-    "imagine": "img/cap2_100.png",
+    "imagine": "img/cap2_100.webp",
     "raspunsuri": [
       "A",
       "B",
@@ -1242,7 +1242,7 @@ adaugaIntrebari("cap2", "Țesuturi. Sistemul tegumentar",
   {
     "id": "cap2_104",
     "text": "Citiți cele 5 afirmații numerotate cu cifre de la 1 la 5. Alegeți literele corespunzătoare astfel: A dacă sunt adevărate afirmațiile 1, 2 și 3, B dacă sunt adevărate afirmațiile 1, 3 și 5, C dacă sunt false afirmațiile 2 și 4, D dacă 1 este adevărată și 2 falsă, E dacă 1 și 5 sunt adevărate și 3 este falsă:",
-    "imagine": "img/cap2_104.png",
+    "imagine": "img/cap2_104.webp",
     "raspunsuri": [
       "A",
       "B",
@@ -2229,7 +2229,7 @@ adaugaIntrebari("cap2", "Țesuturi. Sistemul tegumentar",
   {
     "id": "cap2_186",
     "text": "Citiți cu atenție cele cinci enunțuri de mai jos, notate cu cifre de la 1 la 5. Selectați la răspunsuri literele astfel: A — dacă enunțurile 1, 3, 5 descriu corect anexe ale pielii; B- dacă 1 și 3 se referă la unghie; C- dacă cel puțin unul dintre cele 5 enunțuri este fals; D - dacă enunțul 4 conține informați corecte referitoare la straturile mari ale pielii; E - dacă 3, 4 și 5 sunt enunțuri adevărate:",
-    "imagine": "img/cap2_186.png",
+    "imagine": "img/cap2_186.webp",
     "raspunsuri": [
       "A",
       "B",
@@ -2302,7 +2302,7 @@ adaugaIntrebari("cap2", "Țesuturi. Sistemul tegumentar",
   {
     "id": "cap2_192",
     "text": "Alegeți răspunsurile corecte astfel: A — dacă 3 din cele 5 enunțuri de mai jos sunt adevărate, B — dacă există mai puțin de 4 enunțuri false, C — dacă enunțurile de la punctele 1, 2 și 3 se referă la epitelii, D — dacă afirmațiile de la punctul 5 sunt adevărate și E — dacă afirmațiile de la punctele 3 și 4 sunt adevărate și caracterizează aspecte ale țesutului nervos.",
-    "imagine": "img/cap2_192.png",
+    "imagine": "img/cap2_192.webp",
     "raspunsuri": [
       "A",
       "B",
@@ -2351,7 +2351,7 @@ adaugaIntrebari("cap2", "Țesuturi. Sistemul tegumentar",
   {
     "id": "cap2_196",
     "text": "Răspundeți cu A — dacă 3 afirmații sunt adevărate, cu B — dacă cel puțin 2 afirmații descriu funcții ale unor țesuturi, cu C — dacă trei afirmații sunt false, cu D — dacă există cel puțin o afirmație legată de țesuturi cu rol în comunicare, cu E — dacă există o afirmație care să descrie pleura:",
-    "imagine": "img/cap2_196.png",
+    "imagine": "img/cap2_196.webp",
     "raspunsuri": [
       "A",
       "B",

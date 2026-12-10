@@ -2188,7 +2188,7 @@ adaugaIntrebari("cap3", "Țesutul nervos. Organizarea sistemului nervos",
   {
     "id": "cap3_183",
     "text": "Studiați enunțurile de mai jos, notate cu cifre de la 1 la 5. Selectați răspunsurile corecte astfel: A — dacă enunțurile 3 şi 4 sunt adevărate și se referă la nervii spinali; B — dacă enunţurile 1 şi 2 sunt false; C — dacă enunțurile 1 și 4 sunt false; D — dacă 1 şi 2 sunt adevărate și E — dacă 2 și 5 sunt adevărate și descriu nervi cranieni.",
-    "imagine": "img/cap3_183.png",
+    "imagine": "img/cap3_183.webp",
     "raspunsuri": [
       "A",
       "B",
@@ -2201,7 +2201,7 @@ adaugaIntrebari("cap3", "Țesutul nervos. Organizarea sistemului nervos",
   {
     "id": "cap3_184",
     "text": "În emisferele cerebrale se găsesc o serie de cavități denumite ventriculi. Selectați răspunsurile corecte astfel: A — dacă enunțurile 1 și 3 se referă la conținutul ventriculilor; B dacă 1 și 3 sunt adevărate; C dacă 2 este o afirmație falsă; D — dacă 4 și 5 descriu caracteristici anatomice ale ventriculilor; E — dacă 5 este o afirmație falsă.",
-    "imagine": "img/cap3_184.png",
+    "imagine": "img/cap3_184.webp",
     "raspunsuri": [
       "A",
       "B",
@@ -2214,7 +2214,7 @@ adaugaIntrebari("cap3", "Țesutul nervos. Organizarea sistemului nervos",
   {
     "id": "cap3_185",
     "text": "Studiați enunțurile de mai jos, notate cu cifre de la 1 la 5. Selectați răspunsurile corecte astfel: A — dacă nu toate enunțurile sunt adevărate; B — dacă 1 și 3 descriu aspecte anatomice și/sau funcționale ale emisferelor cerebrale; C — dacă toate enunțurile descriu funcții ale componentelor encefalului; D — dacă 2 și 4 descriu plexuri nervoase; E — dacă 5 conține informații despre vase de sânge de la nivelul encefalului.",
-    "imagine": "img/cap3_185.png",
+    "imagine": "img/cap3_185.webp",
     "raspunsuri": [
       "A",
       "B",
