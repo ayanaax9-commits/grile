@@ -4,7 +4,7 @@
 // - bibliotecile Firebase (adrese cu versiune fixă): direct din copia salvată
 // Când adaugi fișiere noi pe care le vrei disponibile offline din prima, pune-le în FISIERE
 // și mărește VERSIUNE.
-const VERSIUNE = "v4";
+const VERSIUNE = "v5";
 const CACHE = "grile-" + VERSIUNE;
 const FISIERE = [
   "./", "index.html", "manifest.webmanifest",
@@ -12,17 +12,22 @@ const FISIERE = [
   "main.js", "nucleu.js", "date.js", "test.js", "foaie.js", "statistici.js", "pauza.js",
   "capcane.js", "evidentiere.js", "arhiva.js", "profil.js", "acasa.js", "cloud.js",
   // capitolele: se descarcă în fundal la instalare, ca să meargă offline
-  "date/index.js", "date/cap1.js", "date/cap2.js", "date/cap3.js",
+  "date/index.js", "date/cap1.js", "date/cap2.js", "date/cap3.js", "date/cap4.js",
   "assets/fonts/manrope-latin.woff2", "assets/fonts/manrope-latin-ext.woff2",
   "assets/icons/icon-192.png", "assets/icons/favicon.png", "assets/icons/apple-touch-icon.png",
   "img/cap2_100.webp", "img/cap2_104.webp", "img/cap2_186.webp", "img/cap2_192.webp", "img/cap2_196.webp",
-  "img/cap3_183.webp", "img/cap3_184.webp", "img/cap3_185.webp"
+  "img/cap3_183.webp", "img/cap3_184.webp", "img/cap3_185.webp",
+  "img/cap4_161.webp"
 ];
 
 self.addEventListener("install", (e) => {
   // cache: "reload" = ocolim memoria browserului, ca să salvăm sigur versiunea de pe server
+  // Fiecare fișier separat: dacă unul lipsește de pe server, restul se salvează oricum
+  // (cu addAll, un singur 404 oprea toată funcționarea offline).
   e.waitUntil(caches.open(CACHE)
-    .then(c => c.addAll(FISIERE.map(f => new Request(f, { cache: "reload" }))))
+    .then(c => Promise.all(FISIERE.map(f =>
+      c.add(new Request(f, { cache: "reload" })).catch(err => console.warn("Nu am salvat offline:", f, err))
+    )))
     .then(() => self.skipWaiting()));
 });
 
