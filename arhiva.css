@@ -1,0 +1,123 @@
+/* ---------- Arhivă ---------- */
+.arch-bar {
+  position: sticky; top: 60px; z-index: 10; margin: 24px -24px 16px; padding: 12px 24px 10px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.arch-bar-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.arch-bar input[type=search], .arch-bar select {
+  font: inherit; font-size: .9375rem; height: 40px; padding: 0 12px; min-width: 0;
+  border-radius: var(--radius-s); border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
+}
+.arch-bar input[type=search] { flex: 1 1 240px; }
+.arch-bar select { flex: 0 1 220px; }
+.arch-bar input:focus, .arch-bar select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.arch-filters { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+button.chip-btn { min-height: 30px; padding: 4px 12px; border-radius: 999px; font-size: .8125rem; background: transparent; }
+button.chip-btn.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.arch-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; color: var(--text-2); cursor: pointer; }
+.arch-toggle input.switch { width: 34px; height: 20px; }
+.arch-toggle input.switch::after { width: 14px; height: 14px; }
+.arch-toggle input.switch:checked::after { transform: translateX(14px); }
+#arch-count { font-size: .8125rem; }
+
+.arch-card { content-visibility: auto; contain-intrinsic-size: auto 460px; scroll-margin-top: 190px; transition: box-shadow .3s, border-color .3s; }
+.arch-card.flash { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.arch-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.arch-nr { font-weight: 800; font-size: .875rem; letter-spacing: -.01em; margin-right: 2px; }
+.arch-edit { margin-left: auto; min-height: 30px; padding: 4px 10px; font-size: .8125rem; border-color: transparent; }
+.arch-edit:hover { border-color: var(--line-strong); }
+.arch-edit svg { width: 14px; height: 14px; }
+.arch-card .arch-q strong { margin-bottom: 12px; }
+.arch-card textarea[data-qid] { min-height: 44px; }
+.arch-empty { padding: 32px 0; }
+
+.st { font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--sunken); color: var(--text-2); white-space: nowrap; }
+.st-ok { background: var(--ok-bg); color: var(--ok); }
+.st-bad { background: var(--bad-bg); color: var(--bad); }
+.st-part { background: var(--part-bg); color: var(--part); }
+.st-ed { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); }
+.st-note { background: var(--hl-galben); color: var(--text); }
+
+/* fără răspunsuri: variantele corecte nu se mai văd */
+.fara-rasp .option.correct, .fara-rasp .option.missed { background: var(--surface); border: 1px solid var(--line-strong); border-style: solid; }
+.fara-rasp .option.correct::before, .fara-rasp .option.missed::before { background: var(--sunken); border: 1px solid var(--line-strong); color: var(--text-2); }
+
+.arch-form { display: flex; flex-direction: column; gap: 10px; }
+.arch-form textarea { margin: 0; min-height: 0; background: var(--surface); }
+.arch-form > .field-label { margin-top: 6px; }
+.af-row { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: start; }
+.af-ok { display: flex; align-items: center; gap: 6px; padding-top: 10px; cursor: pointer; }
+.af-ok b { color: var(--text-2); font-size: .875rem; }
+.af-ok:has(input:checked) b { color: var(--ok); }
+
+@media (max-width: 640px) {
+  .arch-bar { position: static; margin: 16px -16px 12px; padding: 10px 16px 8px; background: none; backdrop-filter: none; }
+  .arch-bar select { flex: 1 1 100%; }
+  .arch-card { scroll-margin-top: 110px; }
+}
+
+/* ---------- Profil ---------- */
+.pf-head { display: flex; align-items: center; gap: 20px; }
+.pf-head .lead { margin-top: 4px; }
+.pf-avatar {
+  flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 1.75rem; font-weight: 800; color: var(--on-accent); background: var(--accent);
+}
+.pf-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 32px 0 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pf-tiles div { background: var(--surface); padding: 16px 18px; display: flex; flex-direction: column-reverse; gap: 2px; }
+.pf-tiles dt { font-size: .8125rem; color: var(--text-3); font-weight: 500; }
+.pf-tiles dd { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.pf-tiles small { font-size: .875rem; font-weight: 600; color: var(--text-3); letter-spacing: 0; }
+
+.pf-bar { display: flex; gap: 2px; height: 12px; }
+.pf-seg { min-width: 4px; border-radius: 4px; }
+.pf-ok, .pf-seg.pf-ok { background: var(--ok); }
+.pf-bad, .pf-seg.pf-bad { background: var(--bad); }
+.pf-new, .pf-seg.pf-new { background: var(--line); }
+.pf-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: .8125rem; color: var(--text-2); }
+.pf-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.pf-caps { margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+.pf-cap-top { display: flex; justify-content: space-between; gap: 12px; font-size: .9375rem; margin-bottom: 6px; }
+.pf-cap-n { font-weight: 700; white-space: nowrap; }
+.pf-cap .pf-bar { height: 8px; }
+
+.pf-chart { width: 100%; height: auto; display: block; overflow: visible; }
+.pf-grid { stroke: var(--line); stroke-width: 1; }
+.pf-base { stroke: var(--line-strong); stroke-width: 1; }
+.pf-ax { fill: var(--text-3); font-size: 11px; font-family: var(--font); }
+.pf-col { fill: var(--accent); }
+.pf-chart g:hover .pf-col { fill: var(--accent-hover); }
+
+.pf-heat { width: 100%; height: auto; display: block; }
+.pf-h0 { fill: var(--sunken); background: var(--sunken); }
+.pf-h1 { fill: color-mix(in srgb, var(--accent) 28%, var(--sunken)); background: color-mix(in srgb, var(--accent) 28%, var(--sunken)); }
+.pf-h2 { fill: color-mix(in srgb, var(--accent) 52%, var(--sunken)); background: color-mix(in srgb, var(--accent) 52%, var(--sunken)); }
+.pf-h3 { fill: color-mix(in srgb, var(--accent) 76%, var(--sunken)); background: color-mix(in srgb, var(--accent) 76%, var(--sunken)); }
+.pf-h4 { fill: var(--accent); background: var(--accent); }
+.pf-heat rect:hover { stroke: var(--text); stroke-width: 1.5; }
+.pf-heat-leg { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: .75rem; color: var(--text-3); }
+.pf-heat-leg i { width: 11px; height: 11px; border-radius: 3px; }
+.pf-heat-leg span:first-child { margin-right: 4px; } .pf-heat-leg span:last-child { margin-left: 4px; }
+
+.pf-tip {
+  position: fixed; z-index: 40; pointer-events: none; padding: 6px 10px; border-radius: 8px;
+  background: var(--text); color: var(--bg); font-size: .8125rem; font-weight: 500; white-space: nowrap;
+}
+
+.pf-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+button.pf-note {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left;
+  padding: 14px 16px; border-radius: var(--radius); border-color: var(--line); background: var(--surface); font-weight: 500;
+}
+button.pf-note:hover { border-color: var(--text-3); }
+.pf-note-q { font-size: .875rem; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pf-note-t { font-size: .9375rem; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+
+@media (max-width: 640px) {
+  .pf-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-tiles dd { font-size: 1.375rem; }
+  .pf-notes { grid-template-columns: 1fr; }
+  .pf-avatar { width: 52px; height: 52px; font-size: 1.375rem; }
+}

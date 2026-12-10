@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// Reguli pentru Firestore (de lipit în Firebase Console → Firestore Database → Rules → Publish).
+// Fiecare utilizator autentificat își poate citi și scrie DOAR propriile date.
+// Tot restul bazei de date e închis.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function eAlLui(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // documentul principal: comentarii, evidențieri, editări, capcane, teste pe pauză
+    match /utilizatori/{uid} {
+      allow read, delete: if eAlLui(uid);
+      allow create, update: if eAlLui(uid) && request.resource.data.keys().hasOnly(
+        ['comentarii', 'evidentieri', 'editari', 'capcane', 'pauzate', 'versiune', 'actualizat', 'istoric']);
+
+      // istoricul, câte un document pe lună (ex. 2026-12)
+      match /istoric/{luna} {
+        allow read, delete: if eAlLui(uid);
+        allow create, update: if eAlLui(uid)
+          && luna.matches('^[0-9]{4}-[0-9]{2}$')
+          && request.resource.data.keys().hasOnly(['teste']);
+      }
+    }
+
+    // orice altceva: interzis
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

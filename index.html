@@ -3,105 +3,211 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
   <title>Teste grilă</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Grile">
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="foaie.css">
+  <link rel="stylesheet" href="acasa.css">
+  <link rel="stylesheet" href="evidentiere.css">
+  <link rel="stylesheet" href="arhiva.css">
 </head>
 <body>
-  <header>
-    <h1>Teste grilă</h1>
-    <nav>
-      <button id="nav-setup" class="nav active">Test nou</button>
-      <button id="nav-stats" class="nav">Statistici</button>
-    </nav>
+  <canvas id="neuroni" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="./">Teste grilă</a>
+      <nav class="tabs" aria-label="Secțiuni">
+        <button id="nav-setup" class="nav" data-tab="setup">Test nou</button>
+        <button id="nav-stats" class="nav" data-tab="stats">Statistici</button>
+        <button id="nav-capcane" class="nav" data-tab="capcane">Grile capcană</button>
+        <button id="nav-arhiva" class="nav" data-tab="arhiva">Arhivă</button>
+        <button id="nav-profil" class="nav" data-tab="profil">Profil</button>
+      </nav>
+      <div class="account">
+        <span id="user-info" class="muted"></span>
+        <button id="login" class="ghost">Autentificare</button>
+      </div>
+    </div>
   </header>
 
   <main>
+    <!-- 0. Acasă -->
+    <section id="view-home" hidden>
+      <div class="hero">
+        <p class="eyebrow">Admitere UMFT · Anatomie și fiziologie</p>
+        <h1 class="hero-title">Exact grilele din culegere. <br>
+           Don't overthink it, just get it over.
+        </h1>
+        <p class="hero-lead">Grilele din culegerea oficială, pe capitole, notate ca la examen. Doar ce știi, nimic altceva.</p>
+        <div class="hero-cta">
+          <button id="home-start" class="primary">Începe un test</button>
+          <button id="home-stats" class="ghost">Vezi statisticile</button>
+        </div>
+        <dl id="home-numbers" class="home-numbers"></dl>
+        <p class="hero-hint">Mișcă mouse-ul peste fundal sau apasă oriunde pe el.</p>
+      </div>
+
+      <section class="home-sec" aria-labelledby="h-home-cap">
+        <h2 id="h-home-cap">Capitole</h2>
+        <div id="home-chapters" class="home-chapters"></div>
+      </section>
+
+      <section class="home-sec" aria-labelledby="h-home-how">
+        <h2 id="h-home-how">Ce poți face aici</h2>
+        <ul class="features">
+          <li><h3>Trei moduri de testare</h3><p>Afli răspunsul după fiecare grilă, vezi scorul la final sau completezi o foaie de răspuns ca la examen.</p></li>
+          <li><h3>Punctaj ca la admitere</h3><p>O variantă greșită bifată anulează grila; altfel primești punctaj parțial pentru variantele corecte alese.</p></li>
+          <li><h3>Greșelile, la vedere</h3><p>Statisticile îți arată fiecare test, foaia lui de răspuns și grilele greșite, cu comentariile tale.</p></li>
+          <li><h3>Refaci doar ce ai greșit</h3><p>Pornești un test doar din grilele greșite ultima dată sau din grilele capcană marcate cu stea.</p></li>
+        </ul>
+      </section>
+    </section>
+
     <!-- 1. Configurare -->
-    <section id="view-setup">
-      <h2>Alege capitolele</h2>
-      <div id="chapters"></div>
+    <section id="view-setup" hidden>
+      <div class="page-head">
+        <h1>Test nou</h1>
+        <p class="lead">Alege capitolele, câte întrebări vrei și cum vrei să afli rezultatul.</p>
+      </div>
 
-      <h2>Câte întrebări?</h2>
-      <input type="number" id="count" min="1" value="10">
-      <span id="available" class="muted"></span>
-      <h2>Interval de grile (opțional)</h2>
-      <input type="number" id="from" min="1" placeholder="de la">
-      –
-      <input type="number" id="to" min="1" placeholder="până la">
-      <p class="muted">Lasă gol ca să nu limitezi. Exemplu: de la 10 până la 100.</p>
+      <section class="block" aria-labelledby="h-cap">
+        <h2 id="h-cap">Capitole</h2>
+        <div id="chapters" class="pick-list"></div>
+      </section>
 
-      <h2>Mod de testare</h2>
-      <label class="choice"><input type="radio" name="mode" value="imediat" checked>
-        Aflu imediat dacă am răspuns corect</label>
-      <label class="choice"><input type="radio" name="mode" value="final">
-        Aflu rezultatul abia la final</label>
-      <label class="choice"><input type="radio" name="mode" value="foaie">
-         Foaie de răspuns (întrebările în stânga, bulele în dreapta)</label>
+      <section class="block" aria-labelledby="h-nr">
+        <h2 id="h-nr">Întrebări</h2>
+        <div class="fields">
+          <label class="field">
+            <span class="field-label">Câte</span>
+            <input type="number" id="count" min="1" value="10" inputmode="numeric">
+          </label>
+          <label class="field">
+            <span class="field-label">De la grila</span>
+            <input type="number" id="from" min="1" placeholder="1" inputmode="numeric">
+          </label>
+          <label class="field">
+            <span class="field-label">Până la grila</span>
+            <input type="number" id="to" min="1" placeholder="ultima" inputmode="numeric">
+          </label>
+        </div>
+        <p class="hint">Intervalul e opțional. Lasă-l gol ca să folosești tot capitolul.</p>
+      </section>
 
-      <h2>Opțiuni</h2>
-      <label class="choice"><input type="checkbox" id="shuffle-q" checked>
-        Amestecă ordinea întrebărilor</label>
-      <label class="choice"><input type="checkbox" id="shuffle-a" checked>
-         Amestecă ordinea variantelor de răspuns</label>
-      <label class="choice"><input type="checkbox" id="only-wrong">
-        Doar întrebările la care am greșit ultima dată</label>
+      <section class="block" aria-labelledby="h-mod">
+        <h2 id="h-mod">Mod de testare</h2>
+        <div class="seg" role="radiogroup" aria-labelledby="h-mod">
+          <label class="choice"><input type="radio" name="mode" value="imediat" checked>
+            <span class="seg-t">Aflu imediat</span><span class="seg-d">Vezi răspunsul corect după fiecare întrebare</span></label>
+          <label class="choice"><input type="radio" name="mode" value="final">
+            <span class="seg-t">Rezultat la final</span><span class="seg-d">Răspunzi la tot, apoi vezi scorul</span></label>
+          <label class="choice"><input type="radio" name="mode" value="foaie">
+            <span class="seg-t">Foaie de răspuns</span><span class="seg-d">Întrebările în stânga, bulele în dreapta, ca la examen</span></label>
+        </div>
+      </section>
 
-      <p id="setup-error" class="error"></p>
-      <button id="start" class="primary">Începe testul</button>
+      <section class="block" aria-labelledby="h-opt">
+        <h2 id="h-opt">Opțiuni</h2>
+        <div class="toggles">
+          <label class="choice toggle"><span>Amestecă ordinea întrebărilor</span><input type="checkbox" id="shuffle-q" class="switch" checked></label>
+          <label class="choice toggle"><span>Amestecă ordinea variantelor de răspuns</span><input type="checkbox" id="shuffle-a" class="switch" checked></label>
+          <label class="choice toggle"><span>Doar întrebările la care am greșit ultima dată</span><input type="checkbox" id="only-wrong" class="switch"></label>
+        </div>
+      </section>
+
+      <div class="action-bar">
+        <div class="action-bar-in">
+          <div>
+            <span id="available" class="avail"></span>
+            <p id="setup-error" class="error" role="alert"></p>
+          </div>
+          <button id="start" class="primary">Începe testul</button>
+        </div>
+      </div>
     </section>
 
     <!-- 2. Test -->
     <section id="view-test" hidden>
+      <div class="test-meta">
+        <p id="progress-text" class="count-text"></p>
+        <p id="q-chapter" class="muted"></p>
+      </div>
       <div class="progress"><div id="bar"></div></div>
-      <p id="progress-text" class="muted"></p>
-      <p id="q-chapter" class="muted"></p>
-      <h2 id="q-text"></h2>
+      <h2 id="q-text" class="q-text"></h2>
       <img id="q-img" class="q-img" hidden alt="">
       <div id="options"></div>
-      <div id="feedback"></div>
+      <div id="feedback" role="status"></div>
       <p id="q-nr" class="muted"></p>
-      <button id="next" class="primary" hidden>Următoarea</button>
-      <button id="pause">⏸ Pauză și salvează</button>
+      <div class="action-bar">
+        <div class="action-bar-in">
+          <button id="pause" class="ghost">Pauză și salvează</button>
+          <button id="next" class="primary" hidden>Următoarea</button>
+        </div>
+      </div>
     </section>
 
     <!-- 3. Rezultate -->
     <section id="view-results" hidden>
-      <h2 id="score"></h2>
-      <div id="chapter-scores"></div>
+      <div class="page-head">
+        <h1 id="score" class="score"></h1>
+        <p id="score-sub" class="score-sub"></p>
+      </div>
+      <div id="chapter-scores" class="rows"></div>
       <h2>Întrebări greșite</h2>
       <div id="wrong-list"></div>
-      <button id="again" class="primary">Test nou</button>
+      <div class="end-actions">
+        <button id="again" class="primary">Test nou</button>
+      </div>
     </section>
 
     <!-- 4. Statistici -->
     <section id="view-stats" hidden>
-      <h2>Teste efectuate</h2>
-      <div id="stats-combined"></div>
-      <button id="sel-all">Bifează toate testele</button>
-      <button id="sel-none">Debifează tot</button>
-      <div id="stats-tests"></div>
-      <h2>Rezultate pe capitole</h2>
-      <div id="stats-chapters"></div>
-      <h2>Backup</h2>
-      <p class="muted">Datele stau doar în acest browser. Fă export din când în când.</p>
-      <button id="export">Export JSON</button>
-      <label class="file-btn">Import JSON<input type="file" id="import" accept=".json" hidden></label>
-      <button id="reset" class="danger">Șterge toate datele</button>
+      <div class="page-head">
+        <h1>Statistici</h1>
+        <p class="lead">Fiecare test terminat, foaia lui de răspuns și grilele greșite.</p>
+      </div>
+
+      <section class="block">
+        <h2>Rezultate pe capitole</h2>
+        <div id="stats-chapters" class="rows"></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Teste efectuate</h2>
+          <div class="btn-row">
+            <button id="sel-all" class="ghost small">Bifează toate</button>
+            <button id="sel-none" class="ghost small">Debifează tot</button>
+          </div>
+        </div>
+        <div id="stats-combined"></div>
+        <div id="stats-tests"></div>
+      </section>
+
+      <section class="block">
+        <h2>Backup</h2>
+        <p class="hint">Datele stau în acest browser (și în cont, dacă ești autentificat). Fă export din când în când.</p>
+        <div class="btn-row">
+          <button id="export" class="ghost">Export JSON</button>
+          <label class="file-btn ghost">Import JSON<input type="file" id="import" accept=".json" hidden></label>
+          <button id="reset" class="danger">Șterge toate datele</button>
+        </div>
+      </section>
     </section>
   </main>
-  
-  <script src="date/helper.js"></script>
-  <script src="date/cap1.js"></script>
-  <script src="date/cap2.js"></script>
-  <script src="date/cap3.js"></script>
-  <script src="date/final.js"></script>
-  <script src="app.js"></script>
-  <script src="foaie.js"></script>
-  <script src="foaie.js"></script>
-  <script src="pauza.js"></script>
-  <script src="capcane.js"></script>
-  
-  
+
+  <script type="module" src="main.js"></script>
+  <script>
+    // funcționare offline (vezi sw.js)
+    if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  </script>
 </body>
 </html>

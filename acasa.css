@@ -1,0 +1,78 @@
+/* ---------- Prima pagină ---------- */
+#neuroni {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity .6s var(--ease);
+}
+body.is-home #neuroni { opacity: 1; }
+body.is-home main { position: relative; z-index: 1; max-width: 1120px; }
+body.is-home .topbar { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+
+.hero {
+  position: relative;
+  min-height: calc(100svh - 60px - 48px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 24px 0 64px; max-width: 760px;
+}
+/* o pată de fundal sub text, ca rețeaua să nu-l facă greu de citit */
+.hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: -20%; top: -10%; width: 120%; height: 110%;
+  background: radial-gradient(ellipse 55% 50% at 35% 50%, color-mix(in srgb, var(--bg) 85%, transparent) 30%, transparent 100%);
+}
+.eyebrow {
+  font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 20px;
+}
+.hero-title {
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 800;
+  max-width: 14ch;
+}
+.hero-lead { margin-top: 24px; font-size: 1.1875rem; line-height: 1.55; color: var(--text-2); max-width: 54ch; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+.hero-cta .ghost { background: color-mix(in srgb, var(--surface) 70%, transparent); min-height: 48px; padding: 12px 20px; font-size: 1rem; }
+.hero-hint { margin-top: 28px; font-size: .8125rem; color: var(--text-3); }
+
+.home-numbers { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 8px 40px; margin: 48px 0 0; }
+.home-numbers div { display: flex; flex-direction: column-reverse; }
+.home-numbers dt { font-size: .8125rem; color: var(--text-3); font-weight: 500; }
+.home-numbers dd { margin: 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+
+.home-sec { padding: 8px 0 24px; }
+.home-sec > h2 { font-size: 1.375rem; letter-spacing: -.02em; margin: 40px 0 16px; }
+
+.home-chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.home-cap {
+  display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto auto; gap: 6px 14px; align-items: start;
+  text-align: left; padding: 18px 20px; min-height: 0;
+  border-radius: var(--radius); border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(6px);
+}
+.home-cap:hover { border-color: var(--accent); }
+.home-cap-nr { grid-row: 1 / 4; font-weight: 800; font-size: 1.25rem; color: var(--accent); letter-spacing: -.02em; line-height: 1.3; }
+.home-cap-name { font-weight: 700; line-height: 1.35; }
+.home-cap-meta { color: var(--text-3); font-size: .8125rem; }
+.home-cap-bar { display: block; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.home-cap-bar span { display: block; height: 100%; background: var(--accent); }
+
+.features {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(6px);
+}
+.features li { padding: 22px 24px; border-top: 1px solid var(--line); }
+.features li:nth-child(-n+2) { border-top: 0; }
+.features li:nth-child(even) { border-left: 1px solid var(--line); }
+.features h3 { margin: 0 0 6px; font-size: 1rem; }
+.features p { color: var(--text-2); font-size: .9375rem; }
+
+@media (max-width: 640px) {
+  .hero { min-height: calc(100svh - 96px - 28px); padding-bottom: 40px; }
+  .hero-lead { font-size: 1.0625rem; }
+  .home-numbers { grid-template-columns: repeat(2, auto); gap: 16px 32px; }
+  .features { grid-template-columns: 1fr; }
+  .features li:nth-child(2) { border-top: 1px solid var(--line); }
+  .features li:nth-child(even) { border-left: 0; }
+  .home-chapters { grid-template-columns: 1fr; }
+}

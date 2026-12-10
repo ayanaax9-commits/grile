@@ -1,14 +1,17 @@
 // Teste puse pe pauză: poți avea mai multe în așteptare.
-// Se încarcă DUPĂ app.js și foaie.js și refolosește funcțiile lor.
+import { $, esc, load, save, KEY, pe, arata } from "./nucleu.js";
+import { dupaId, asiguraGrile } from "./date.js";
+import { stare, moduri, renderQuestion, reveal, finish, etichetaNext, marcheazaAlese } from "./test.js";
+import "./foaie.js";
 (() => {
-  const KEY = "grila_pauzate";
-  const citeste = () => load(KEY, []);
-  const scrie = (v) => save(KEY, v);
+  const citeste = () => load(KEY.pauzate, []);
+  const scrie = (v) => save(KEY.pauzate, v);
 
   // ---- lista testelor în așteptare, afișată sus pe ecranul „Test nou” ----
   const box = document.createElement("div");
   box.id = "pauzate";
-  $("view-setup").prepend(box);
+  box.className = "block";
+  $("view-setup").querySelector(".page-head").after(box);
 
   const nrRasp = (alegeri) => alegeri.filter(a => a && a.length).length;
   const etichetaMod = (p) => p.sheet ? "foaie de răspuns"
@@ -16,7 +19,7 @@
 
   // testul salvat de vechiul sistem (KEY_IN_CURS) trece automat în lista nouă
   function migreaza() {
-    const v = load(KEY_IN_CURS, null);
+    const v = load(KEY.inCurs, null);
     if (!v || !Array.isArray(v.intrebari)) return;
     const lista = citeste();
     lista.push({
@@ -25,7 +28,7 @@
       intrebari: v.intrebari, alegeri: v.alegeri
     });
     scrie(lista);
-    localStorage.removeItem(KEY_IN_CURS);
+    localStorage.removeItem(KEY.inCurs);
   }
 
   function renderPauzate() {
@@ -34,27 +37,31 @@
     box.innerHTML = lista.length
       ? `<h2>Teste în așteptare</h2>` + lista.map(p => `
         <div class="card">
-          <p class="muted">${esc(new Date(p.ts).toLocaleString("ro-RO"))} · ${etichetaMod(p)}</p>
-          <p><strong>${nrRasp(p.alegeri)} răspunsuri din ${p.intrebari.length} întrebări</strong></p>
-          <button class="primary" data-act="continua" data-id="${p.id}">Continuă</button>
-          <button data-act="termina" data-id="${p.id}">Termină acum</button>
-          <button class="danger" data-act="sterge" data-id="${p.id}">Șterge</button>
+          <div class="paused">
+            <div>
+              <p class="paused-title">${nrRasp(p.alegeri)} din ${p.intrebari.length} întrebări completate</p>
+              <p class="muted">${esc(new Date(p.ts).toLocaleString("ro-RO"))} · ${etichetaMod(p)}</p>
+            </div>
+            <div class="btn-row">
+              <button class="small" data-act="continua" data-id="${p.id}">Continuă</button>
+              <button class="ghost small" data-act="termina" data-id="${p.id}">Termină acum</button>
+              <button class="danger small" data-act="sterge" data-id="${p.id}">Șterge</button>
+            </div>
+          </div>
+          <div class="progress small"><div style="width:${Math.round(nrRasp(p.alegeri) / p.intrebari.length * 100)}%"></div></div>
         </div>`).join("")
       : "";
   }
 
   // la fiecare întoarcere pe ecranul „Test nou” se reface și lista
-  const renderSetupOriginal = renderSetup;
-  renderSetup = function () {
-    renderSetupOriginal();
-    renderPauzate();
-  };
+  pe("setup", renderPauzate);
 
   // ---- pune testul curent pe pauză ----
   function pauza() {
+    const test = stare.test;
     if (!test) return;
     const lista = citeste();
-    const stare = {
+    const salvat = {
       sheet: !!test.foaie || !$("view-sheet").hidden,
       mod: test.mod,
       index: test.index,
@@ -64,35 +71,24 @@
     };
     // dacă testul vine dintr-o pauză veche, o actualizăm pe aceea (nu facem alta)
     const i = test.pauzaId ? lista.findIndex(x => x.id === test.pauzaId) : -1;
-    if (i >= 0) lista[i] = { ...lista[i], ...stare, ts: Date.now() };
-    else lista.push({ id: Date.now(), ts: Date.now(), ...stare });
+    if (i >= 0) lista[i] = { ...lista[i], ...salvat, ts: Date.now() };
+    else lista.push({ id: Date.now(), ts: Date.now(), ...salvat });
     scrie(lista);
-    test = null;
-    renderSetup();
-    show("setup");
-    window.scrollTo(0, 0);
+    stare.test = null;
+    arata("setup");
   }
 
-  // butoane de pauză create din JS
-  // butonul care există deja în index.html (id="pause"): îi luăm locul vechiului handler
+  // butoanele „Pauză și salvează” din test și din foaia de răspuns
   $("pause").onclick = pauza;
-
-  // în foaie: preluăm butonul de pauză deja existent (dacă are „pauz” în text), altfel creăm unul
-  const bFoaieVechi = [...document.querySelectorAll("#view-sheet button")].find(b => /pauz/i.test(b.textContent));
-  if (bFoaieVechi) {
-    bFoaieVechi.onclick = pauza;
-  } else {
-    const bPauzaFoaie = document.createElement("button");
-    bPauzaFoaie.textContent = "⏸ Pauză și salvează";
-    bPauzaFoaie.onclick = pauza;
-    $("sheet-submit").after(bPauzaFoaie);
-  }
+  $("sheet-pause").onclick = pauza;
 
   // ---- reia un test ----
-  function reia(id) {
+  async function reia(id) {
     const lista = citeste();
     const p = lista.find(x => x.id === id);
     if (!p) return;
+    try { await asiguraGrile(p.intrebari.map(s => s.id)); }
+    catch { return alert("Nu am putut încărca grilele acestui test. Verifică conexiunea la internet."); }
     const intrebari = [], alegeri = [];
     p.intrebari.forEach((s, n) => {
       const q = dupaId[s.id];
@@ -104,7 +100,7 @@
 
     // intrarea rămâne în listă; la următoarea pauză se actualizează,
     // iar la terminarea normală a testului se șterge singură
-    test = {
+    stare.test = {
       intrebari,
       alegeri,
       index: Math.min(p.index, intrebari.length - 1),
@@ -113,39 +109,29 @@
       pauzaId: id
     };
 
-    if (p.sheet && window.reiaFoaie) {
-      window.reiaFoaie();
-    } else if (p.sheet) {
-      window.renderSheet();
-      alegeri.forEach((a, i) => (a || []).forEach(k => {
-        const b = document.querySelector(`.bubble[data-q="${i}"][data-k="${k}"]`);
-        if (b) b.classList.add("selected");
-      }));
-      window.updateCount();
-      show("sheet");
-    } else {
-      show("test");
-      renderQuestion();
-      const q = test.intrebari[test.index];
-      const sel = test.alegeri[test.index] || [];
-      if (p.checked) {
-        reveal(q); // întrebarea fusese deja verificată
-      } else if (sel.length) {
-        document.querySelectorAll(".option").forEach((b, i) =>
-          b.classList.toggle("selected", sel.includes(i)));
-        $("next").hidden = false;
-        $("next").textContent = (test.mod === "imediat" && q.multi) ? "Verifică" : etichetaNext();
-      }
+    if (p.sheet) return moduri.foaie.reia();
+    const test = stare.test;
+    arata("test");
+    renderQuestion();
+    const q = test.intrebari[test.index];
+    const sel = test.alegeri[test.index] || [];
+    if (p.checked) {
+      reveal(q); // întrebarea fusese deja verificată
+    } else if (sel.length) {
+      marcheazaAlese(sel);
+      $("next").hidden = false;
+      $("next").textContent = (test.mod === "imediat" && q.multi) ? "Verifică" : etichetaNext();
     }
-    window.scrollTo(0, 0);
   }
 
   // ---- termină un test pus pe pauză: intră în statistici ----
   // Se numără DOAR întrebările la care ai răspuns.
-  function termina(id) {
+  async function termina(id) {
     const lista = citeste();
     const p = lista.find(x => x.id === id);
     if (!p) return;
+    try { await asiguraGrile(p.intrebari.map(s => s.id)); }
+    catch { return alert("Nu am putut încărca grilele acestui test. Verifică conexiunea la internet."); }
     const intrebari = [], alegeri = [];
     p.intrebari.forEach((s, n) => {
       const q = dupaId[s.id];
@@ -158,16 +144,14 @@
     if (!confirm(`Se vor număra doar cele ${intrebari.length} întrebări la care ai răspuns (din ${p.intrebari.length}). Termini testul?`)) return;
 
     scrie(lista.filter(x => x.id !== id));
-    test = { intrebari, alegeri, index: 0, mod: "final" };
+    stare.test = { intrebari, alegeri, index: 0, mod: "final" };
     finish(); // același calcul de scor, istoric și rezultate ca în celelalte moduri
   }
 
   // când un test reluat din pauză se termină normal, intrarea lui dispare din listă
-  const finishPrev = finish;
-  finish = function () {
+  pe("terminare", (test) => {
     if (test && test.pauzaId) scrie(citeste().filter(x => x.id !== test.pauzaId));
-    finishPrev();
-  };
+  });
 
   box.addEventListener("click", (e) => {
     const b = e.target.closest("[data-act]");
@@ -182,5 +166,4 @@
     }
   });
 
-  renderPauzate();
 })();
