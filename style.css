@@ -337,3 +337,33 @@ button.mark-btn:hover, button.mark-btn.on { color: var(--star); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Semnătura ---------- */
+.semnatura {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 0 16px 112px; margin-top: -96px; /* sub conținut, deasupra barei de jos */
+  font-size: .75rem; letter-spacing: .02em; color: var(--text-3);
+  position: relative; z-index: 1;
+}
+.semnatura b { font-weight: 800; color: var(--text-2); letter-spacing: .04em; }
+.sg-puls {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: sg-puls 2.8s var(--ease) infinite;
+}
+@keyframes sg-puls {
+  0%, 60% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .sg-puls { animation: none; } }
+
+/* pe ecrane late: fix, în colțul din stânga jos */
+@media (min-width: 1240px) { /* destul loc lângă coloana de 720px */
+  .semnatura {
+    position: fixed; left: 20px; bottom: 18px; z-index: 16;
+    margin: 0; padding: 6px 12px 6px 10px; border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(8px); border: 1px solid var(--line);
+  }
+}
+@media print { .semnatura { display: none; } }
