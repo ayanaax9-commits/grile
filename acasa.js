@@ -219,6 +219,8 @@ const retea = (() => {
   };
 })();
 
-if (matchMedia("(hover: none)").matches) {
-  document.querySelector(".hero-hint").textContent = "Atinge fundalul și vezi cum se propagă impulsurile.";
+// textul e opțional: dacă lipsește din pagină, nu trebuie să oprească restul site-ului
+const indemn = document.querySelector(".hero-hint");
+if (indemn && matchMedia("(hover: none)").matches) {
+  indemn.textContent = "Atinge fundalul și vezi cum se propagă impulsurile.";
 }
