@@ -1037,10 +1037,10 @@ adaugaIntrebari("cap4", "Organe de simț",
     "text": "Care dintre următoarele afirmații sunt adevărate?",
     "raspunsuri": [
       "Energia luminoasă acționează asupra celulelor cu conuri și cu bastonașe din stratul intern al retinei, determinând schimbări rapide de formă ale rodopsinei din aceste celule",
-      "Impulsurile nervoase generate de neuronii receptori sunt recepționate de neuronii bipolari",
-      "Și de neuronii multipolari, ai căror axoni formează tractul optic",
-      "Impulsurile nervoase ajung pe calea nervului optic și a tractului optic în encefal, în principal la nivelul emisferelor cerebeloase (cerebelare) unde sunt interpretate - Imaginea care ajunge la retină este inversată, datorită proprietăților optice al cristalinului",
-      "Imaginile sunt interpretate la nivelul cortexului vizual din lobii occipitali ai emisferelor cerebrale 88. 89. 22 în ARĂ PIPI"
+      "Impulsurile nervoase generate de neuronii receptori sunt recepționate de neuronii bipolari și de neuronii multipolari, ai căror axoni formează tractul optic",
+      "Impulsurile nervoase ajung pe calea nervului optic și a tractului optic în encefal, în principal la nivelul emisferelor cerebeloase (cerebelare) unde sunt interpretate",
+      "Imaginea care ajunge la retină este inversată, datorită proprietăților optice al cristalinului",
+      "Imaginile sunt interpretate la nivelul cortexului vizual din lobii occipitali ai emisferelor cerebrale"
     ],
     "corect": [0, 3, 4]
   },
