@@ -88,7 +88,7 @@ function tic() {
 }
 function porneste() {
   ceas.hidden = false;
-  $("sheet-pause").hidden = true; // la examen nu există pauză
+  $("sheet-pause").hidden = true; // la examen nu există buton de pauză
   clearInterval(interval);
   interval = setInterval(tic, 500);
   tic();
@@ -99,11 +99,11 @@ function opreste() {
   ceas.hidden = true;
   $("sheet-pause").hidden = false;
 }
-// dacă pleci din simulare (alt ecran din meniu), simularea se abandonează
+// dacă pleci din simulare (alt ecran din meniu), pauza.js o salvează cu timpul rămas
+pe("simulare-reluata", porneste);
 pe("ecran", (n) => {
   if (n === "sheet" || !interval) return;
   if (n === "results") return; // predarea
-  if (stare.test && stare.test.simulare) stare.test.simulare = null;
   opreste();
 });
 

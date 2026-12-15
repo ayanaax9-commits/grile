@@ -4,7 +4,7 @@
 // - bibliotecile Firebase (adrese cu versiune fixă): direct din copia salvată
 // Când adaugi fișiere noi pe care le vrei disponibile offline din prima, pune-le în FISIERE
 // și mărește VERSIUNE.
-const VERSIUNE = "v8";
+const VERSIUNE = "v9";
 const CACHE = "grile-" + VERSIUNE;
 const FISIERE = [
   "./", "index.html", "manifest.webmanifest",

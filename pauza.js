@@ -1,5 +1,5 @@
 // Teste puse pe pauză: poți avea mai multe în așteptare.
-import { $, esc, load, save, KEY, pe, arata } from "./nucleu.js";
+import { $, esc, load, save, KEY, pe, emite, arata } from "./nucleu.js";
 import { dupaId, asiguraGrile } from "./date.js";
 import { stare, moduri, renderQuestion, reveal, finish, etichetaNext, marcheazaAlese } from "./test.js";
 import { scoatePauza } from "./pauzate.js";
@@ -15,7 +15,8 @@ import "./foaie.js";
   $("view-setup").querySelector(".page-head").after(box);
 
   const nrRasp = (alegeri) => alegeri.filter(a => a && a.length).length;
-  const etichetaMod = (p) => p.sheet ? "foaie de răspuns"
+  const etichetaMod = (p) => p.simulare ? `simulare, ${Math.ceil(p.simulare.ramas / 60e3)} min rămase`
+    : p.sheet ? "foaie de răspuns"
     : p.mod === "imediat" ? "răspuns imediat" : "rezultat la final";
 
   // testul salvat de vechiul sistem (KEY_IN_CURS) trece automat în lista nouă
@@ -60,12 +61,15 @@ import "./foaie.js";
   pe("pauzate", renderPauzate);
 
   // ---- pune testul curent pe pauză ----
-  function pauza() {
-    const test = stare.test;
-    if (!test) return;
+  // ce s-a schimbat în test de la ultima salvare (o filă veche, neatinsă, nu trebuie să
+  // înlocuiască progresul făcut între timp pe alt dispozitiv)
+  const semnatura = (t) => JSON.stringify([t.index, !!t.checked, t.alegeri]);
+
+  function salveaza(test) {
+    emite("pauza", test); // timp.js adaugă timpul de pe întrebarea curentă
     const lista = citeste();
     const salvat = {
-      sheet: !!test.foaie || !$("view-sheet").hidden,
+      sheet: !!test.foaie,
       mod: test.mod,
       index: test.index,
       checked: !!test.checked,
@@ -73,14 +77,44 @@ import "./foaie.js";
       alegeri: test.alegeri,
       timpi: test.timpi || []
     };
-    // dacă testul vine dintr-o pauză veche, o actualizăm pe aceea (nu facem alta)
+    const sim = test.simulare; // la simulare, cronometrul se oprește cât ești plecat
+    if (sim) salvat.simulare = { ramas: Math.max(1000, sim.start + sim.durata - Date.now()), durata: sim.durata, n: sim.n };
+    // dacă testul a mai fost salvat, actualizăm aceeași intrare (nu facem alta)
     const i = test.pauzaId ? lista.findIndex(x => x.id === test.pauzaId) : -1;
     if (i >= 0) lista[i] = { ...lista[i], ...salvat, ts: Date.now() };
-    else lista.push({ id: Date.now(), ts: Date.now(), ...salvat });
+    else {
+      test.pauzaId = Date.now();
+      lista.push({ id: test.pauzaId, ts: Date.now(), ...salvat });
+    }
+    test.semnatura = semnatura(test);
     scrie(lista);
+  }
+
+  function pauza() {
+    const test = stare.test;
+    if (!test) return;
+    salveaza(test);
     stare.test = null;
     arata("setup");
   }
+
+  // ---- pauza automată: ieși din test fără să apeși pe buton ----
+  function salveazaAutomat() {
+    const test = stare.test;
+    if (!test || test.terminat) return;
+    if (!test.pauzaId && !nrRasp(test.alegeri)) return; // nu ai răspuns la nimic: nu e nimic de păstrat
+    if (test.simulare || test.semnatura !== semnatura(test)) salveaza(test);
+  }
+  // alt ecran din meniu
+  pe("ecran", (n) => {
+    if (n === "test" || n === "sheet" || n === "results" || !stare.test) return;
+    salveazaAutomat();
+    stare.test = null;
+    if (n === "setup") renderPauzate();
+  });
+  // pagina se închide, se reîncarcă sau trece în fundal (testul rămâne deschis dacă revii)
+  document.addEventListener("visibilitychange", () => { if (document.hidden) salveazaAutomat(); });
+  addEventListener("pagehide", salveazaAutomat);
 
   // butoanele „Pauză și salvează” din test și din foaia de răspuns
   $("pause").onclick = pauza;
@@ -114,8 +148,16 @@ import "./foaie.js";
       timpi,
       pauzaId: id
     };
+    if (p.simulare) stare.test.simulare = {
+      start: Date.now() - (p.simulare.durata - p.simulare.ramas), durata: p.simulare.durata, n: p.simulare.n
+    };
+    stare.test.semnatura = semnatura({ ...stare.test, checked: p.checked });
 
-    if (p.sheet) return moduri.foaie.reia();
+    if (p.sheet) {
+      moduri.foaie.reia();
+      if (p.simulare) emite("simulare-reluata");
+      return;
+    }
     const test = stare.test;
     arata("test");
     renderQuestion();
@@ -156,6 +198,7 @@ import "./foaie.js";
 
   // când un test reluat din pauză se termină normal, intrarea lui dispare din listă
   pe("terminare", (test) => {
+    if (test) test.terminat = true;
     if (test && test.pauzaId) scoatePauza(test.pauzaId);
   });
 

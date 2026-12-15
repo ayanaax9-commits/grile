@@ -24,6 +24,7 @@ function porneste() {
 pe("intrebare", porneste);
 pe("verificat", opreste);
 pe("terminare", opreste);
+pe("pauza", opreste);
 pe("ecran", (n) => { if (n !== "test") opreste(); });
 document.addEventListener("visibilitychange", () => (document.hidden ? opreste() : porneste()));
 
