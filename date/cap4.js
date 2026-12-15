@@ -64,7 +64,7 @@ adaugaIntrebari("cap4", "Organe de simț",
     "id": "cap4_6",
     "text": "Diferiți stimuli sunt recepționați astfel:",
     "raspunsuri": [
-      "Vibrațiile puternice de — către corpusculii Pacini din piele",
+      "Vibrațiile puternice — de către corpusculii Pacini din piele",
       "Moleculele substanțelor chimice dizolvate în salivă — de către celulele receptoare din mugurii gustativi",
       "Moleculele substanțelor odorante din aer — de către cilii celulelor olfactive din mucoasa situată în zona cornetului nazal inferior",
       "Durerea — de către terminațiile nervoase libere din piele",
@@ -86,7 +86,7 @@ adaugaIntrebari("cap4", "Organe de simț",
   },
   {
     "id": "cap4_8",
-    "text": "Despre receptorii diferitelor simțuri se poate afirma că: 9.",
+    "text": "Despre receptorii diferitelor simțuri se poate afirma că:",
     "raspunsuri": [
       "Mecanoreceptorii nu receptează stimuli luminoși, ci stimuli mecanici, reprezentați la nivelul mugurilor gustativi de soluții chimice",
       "Mecanoreceptorii nu receptează stimuli luminoși, ci stimuli mecanici, reprezentați la nivelul organului lui Corti din cohlee de vibrații ale perilimfei transmise endolimfei",
@@ -1961,11 +1961,11 @@ adaugaIntrebari("cap4", "Organe de simț",
     "id": "cap4_164",
     "text": "Alegeți afirmațiile adevărate dintre cele de mai jos:",
     "raspunsuri": [
-      "Helicotrema reprezintă comunicarea dintre ductul cohlear și fereastra ovală",
       "Spre deosebire de nervul optic, tractul optic iese din chiasma optică îndreptându-se spre encefal",
       "Tractul optic stâng conține fibrele nervoase provenite din jumătatea laterală a ochiului drept și jumătatea medială a ochiului stâng",
       "Tractul optic drept conține fibrele nervoase provenite din jumătatea laterală a ochiului drept și jumătatea medială a ochiului stâng",
-      "Vestibulul osos al urechii interne comunică cu melcul prin helicotremă"
+      "Vestibulul osos al urechii interne comunică cu melcul prin helicotremă",
+      "Helicotrema reprezintă comunicarea dintre ductul cohlear și fereastra ovală",
     ],
     "corect": [0, 2]
   },
