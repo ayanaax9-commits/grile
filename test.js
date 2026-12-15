@@ -168,6 +168,7 @@ function choose(k) {
   $("next").hidden = sel.length === 0;
   const imediat = test.mod === "imediat";
   $("next").textContent = (imediat && q.multi) ? "Verifică" : etichetaNext();
+  emite("ales", q);
   if (imediat && !q.multi) reveal(q);
 }
 
@@ -222,7 +223,11 @@ export function finish() {
     const alese = test.alegeri[idx].map(k => q.opt[k]);
     const p = scor(q, test.alegeri[idx]);
     const ok = p === 1;
-    istoric.push({ qid: q.id, cap: q.cap, ok, scor: p, ts, alese: alese.map(o => o.i), ordine: q.opt.map(o => o.i) });
+    const rand = { qid: q.id, cap: q.cap, ok, scor: p, ts, alese: alese.map(o => o.i), ordine: q.opt.map(o => o.i) };
+    // secundele petrecute pe grilă (vezi timp.js); lipsesc la foaia de răspuns
+    const ms = test.timpi && test.timpi[idx];
+    if (ms) rand.t = Math.max(1, Math.round(ms / 1000));
+    istoric.push(rand);
     return { q, alese, ok, p };
   });
   save(KEY.istoric, istoric);

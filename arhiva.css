@@ -26,9 +26,6 @@ button.chip-btn.on { background: var(--text); color: var(--bg); border-color: va
 .arch-card.flash { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .arch-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .arch-nr { font-weight: 800; font-size: .875rem; letter-spacing: -.01em; margin-right: 2px; }
-.arch-edit { margin-left: auto; min-height: 30px; padding: 4px 10px; font-size: .8125rem; border-color: transparent; }
-.arch-edit:hover { border-color: var(--line-strong); }
-.arch-edit svg { width: 14px; height: 14px; }
 .arch-card .arch-q strong { margin-bottom: 12px; }
 .arch-card textarea[data-qid] { min-height: 44px; }
 .arch-empty { padding: 32px 0; }
@@ -37,20 +34,12 @@ button.chip-btn.on { background: var(--text); color: var(--bg); border-color: va
 .st-ok { background: var(--ok-bg); color: var(--ok); }
 .st-bad { background: var(--bad-bg); color: var(--bad); }
 .st-part { background: var(--part-bg); color: var(--part); }
-.st-ed { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); }
 .st-note { background: var(--hl-galben); color: var(--text); }
 
 /* fără răspunsuri: variantele corecte nu se mai văd */
 .fara-rasp .option.correct, .fara-rasp .option.missed { background: var(--surface); border: 1px solid var(--line-strong); border-style: solid; }
 .fara-rasp .option.correct::before, .fara-rasp .option.missed::before { background: var(--sunken); border: 1px solid var(--line-strong); color: var(--text-2); }
 
-.arch-form { display: flex; flex-direction: column; gap: 10px; }
-.arch-form textarea { margin: 0; min-height: 0; background: var(--surface); }
-.arch-form > .field-label { margin-top: 6px; }
-.af-row { display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: start; }
-.af-ok { display: flex; align-items: center; gap: 6px; padding-top: 10px; cursor: pointer; }
-.af-ok b { color: var(--text-2); font-size: .875rem; }
-.af-ok:has(input:checked) b { color: var(--ok); }
 
 @media (max-width: 640px) {
   .arch-bar { position: static; margin: 16px -16px 12px; padding: 10px 16px 8px; background: none; backdrop-filter: none; }

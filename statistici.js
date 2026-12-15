@@ -354,7 +354,11 @@ $("import").onchange = (e) => {
       save(KEY.istoric, d.istoric);
       save(KEY.coment, d.comentarii || {});
       if (d.capcane) save(KEY.capcane, d.capcane);
-      if (d.pauzate) save(KEY.pauzate, d.pauzate);
+      if (d.pauzate) {
+        // un test șters între timp primește alt id, altfel sincronizarea l-ar șterge din nou
+        const sterse = load(KEY.pauzateSterse, {});
+        save(KEY.pauzate, d.pauzate.map((p, i) => sterse[p.id] ? { ...p, id: Date.now() + i } : p));
+      }
       if (d.evidentieri) save(KEY.evidentieri, d.evidentieri);
       if (d.editari) save(KEY.editari, d.editari);
       if (d.inCurs) save(KEY.inCurs, d.inCurs);

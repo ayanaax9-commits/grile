@@ -76,3 +76,16 @@ body.is-home .topbar { background: color-mix(in srgb, var(--surface) 70%, transp
   .features li:nth-child(even) { border-left: 0; }
   .home-chapters { grid-template-columns: 1fr; }
 }
+
+/* repetare spațiată, deasupra butoanelor de pe prima pagină */
+.repetare {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  margin-top: 32px; padding: 16px 18px; max-width: 620px;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(6px);
+}
+.repetare + .hero-cta { margin-top: 20px; }
+.repetare-t { font-weight: 700; font-size: 1.0625rem; }
+.repetare-d { color: var(--text-3); font-size: .875rem; margin-top: 2px; }
+.repetare .error:empty { display: none; }
+.repetare .error { flex-basis: 100%; }

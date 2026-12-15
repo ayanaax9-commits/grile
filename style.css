@@ -367,3 +367,33 @@ button.mark-btn:hover, button.mark-btn.on { color: var(--star); }
   }
 }
 @media print { .semnatura { display: none; } }
+
+/* ---------- Simulare de examen ---------- */
+.sim-card { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; }
+.sim-card .lead { margin: 4px 0 0; color: var(--text-2); font-size: .9375rem; max-width: 46ch; }
+.sim-card .field { max-width: 140px; }
+.sim-card .error:empty { display: none; }
+.sim-card .error { flex-basis: 100%; }
+.sim-timer {
+  font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin: 4px 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+.sim-timer.putin { color: var(--bad); }
+.sim-scala { margin-top: 20px; }
+.sim-scala .row { border-top: 1px solid var(--line); padding: 12px 0; }
+.sim-nota { font-size: .8125rem; color: var(--text-3); margin-top: 6px; }
+
+/* ---------- Timp pe grilă ---------- */
+.lente { margin-top: 8px; }
+.lent { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.lent:first-child { border-top: 0; }
+.lent-text { font-size: .9375rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lent-meta { font-size: .8125rem; color: var(--text-3); }
+.lent-t { font-weight: 700; white-space: nowrap; text-align: right; }
+
+/* ---------- Taste rapide ---------- */
+.taste-hint { margin-top: 20px; font-size: .8125rem; color: var(--text-3); }
+.taste-hint kbd {
+  font: inherit; font-weight: 700; font-size: .75rem; padding: 1px 6px; border-radius: 5px;
+  border: 1px solid var(--line-strong); background: var(--sunken); color: var(--text-2);
+}

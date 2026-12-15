@@ -81,3 +81,9 @@ textarea.hl-ta { margin: 0; width: min(320px, calc(100vw - 32px)); min-height: 9
 .hl-toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce) { .hl-pop { animation: none; } }
+
+/* în test, markerul apare abia după ce ai răspuns la grilă */
+#view-test.neraspuns .hl-btn { display: none; }
+
+/* în test, markerul apare abia după ce ai răspuns la grilă */
+#view-test.neraspuns .hl-btn { display: none; }

@@ -2,6 +2,7 @@
 import { $, esc, load, save, KEY, pe, arata } from "./nucleu.js";
 import { dupaId, asiguraGrile } from "./date.js";
 import { stare, moduri, renderQuestion, reveal, finish, etichetaNext, marcheazaAlese } from "./test.js";
+import { scoatePauza } from "./pauzate.js";
 import "./foaie.js";
 (() => {
   const citeste = () => load(KEY.pauzate, []);
@@ -55,6 +56,8 @@ import "./foaie.js";
 
   // la fiecare întoarcere pe ecranul „Test nou” se reface și lista
   pe("setup", renderPauzate);
+  // au venit schimbări de pe alt dispozitiv
+  pe("pauzate", renderPauzate);
 
   // ---- pune testul curent pe pauză ----
   function pauza() {
@@ -67,7 +70,8 @@ import "./foaie.js";
       index: test.index,
       checked: !!test.checked,
       intrebari: test.intrebari.map(q => ({ id: q.id, ordine: q.opt.map(o => o.i) })),
-      alegeri: test.alegeri
+      alegeri: test.alegeri,
+      timpi: test.timpi || []
     };
     // dacă testul vine dintr-o pauză veche, o actualizăm pe aceea (nu facem alta)
     const i = test.pauzaId ? lista.findIndex(x => x.id === test.pauzaId) : -1;
@@ -89,12 +93,13 @@ import "./foaie.js";
     if (!p) return;
     try { await asiguraGrile(p.intrebari.map(s => s.id)); }
     catch { return alert("Nu am putut încărca grilele acestui test. Verifică conexiunea la internet."); }
-    const intrebari = [], alegeri = [];
+    const intrebari = [], alegeri = [], timpi = [];
     p.intrebari.forEach((s, n) => {
       const q = dupaId[s.id];
       if (!q) return; // întrebare ștearsă între timp
       intrebari.push({ ...q, opt: s.ordine.map(i => ({ text: q.raspunsuri[i], i })) });
       alegeri.push(p.alegeri[n]);
+      timpi.push((p.timpi || [])[n] || 0);
     });
     if (!intrebari.length) return;
 
@@ -106,6 +111,7 @@ import "./foaie.js";
       index: Math.min(p.index, intrebari.length - 1),
       mod: p.sheet ? "final" : p.mod,
       foaie: !!p.sheet,
+      timpi,
       pauzaId: id
     };
 
@@ -143,14 +149,14 @@ import "./foaie.js";
     if (!intrebari.length) return alert("Nu ai răspuns la nicio întrebare din acest test.");
     if (!confirm(`Se vor număra doar cele ${intrebari.length} întrebări la care ai răspuns (din ${p.intrebari.length}). Termini testul?`)) return;
 
-    scrie(lista.filter(x => x.id !== id));
+    scoatePauza(id);
     stare.test = { intrebari, alegeri, index: 0, mod: "final" };
     finish(); // același calcul de scor, istoric și rezultate ca în celelalte moduri
   }
 
   // când un test reluat din pauză se termină normal, intrarea lui dispare din listă
   pe("terminare", (test) => {
-    if (test && test.pauzaId) scrie(citeste().filter(x => x.id !== test.pauzaId));
+    if (test && test.pauzaId) scoatePauza(test.pauzaId);
   });
 
   box.addEventListener("click", (e) => {
@@ -161,7 +167,7 @@ import "./foaie.js";
     else if (b.dataset.act === "termina") termina(id);
     else if (b.dataset.act === "sterge") {
       if (!confirm("Ștergi definitiv acest test în așteptare?")) return;
-      scrie(citeste().filter(x => x.id !== id));
+      scoatePauza(id);
       renderPauzate();
     }
   });

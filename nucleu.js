@@ -23,6 +23,7 @@ export const KEY = {
   coment: "grila_comentarii",       // {qid: "text"}
   inCurs: "grila_in_curs",          // vechiul test pus pe pauză (se mută automat în „pauzate”)
   pauzate: "grila_pauzate",
+  pauzateSterse: "grila_pauzate_sterse", // {id: ts}, ca ștergerile să ajungă pe toate dispozitivele
   capcane: "grila_capcane",
   evidentieri: "grila_evidentieri",
   editari: "grila_editari"

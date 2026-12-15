@@ -4,13 +4,14 @@
 // - bibliotecile Firebase (adrese cu versiune fixă): direct din copia salvată
 // Când adaugi fișiere noi pe care le vrei disponibile offline din prima, pune-le în FISIERE
 // și mărește VERSIUNE.
-const VERSIUNE = "v5";
+const VERSIUNE = "v8";
 const CACHE = "grile-" + VERSIUNE;
 const FISIERE = [
   "./", "index.html", "manifest.webmanifest",
   "style.css", "foaie.css", "acasa.css", "evidentiere.css", "arhiva.css",
-  "main.js", "nucleu.js", "date.js", "test.js", "foaie.js", "statistici.js", "pauza.js",
+  "main.js", "nucleu.js", "date.js", "test.js", "foaie.js", "statistici.js", "pauza.js", "pauzate.js",
   "capcane.js", "evidentiere.js", "arhiva.js", "profil.js", "acasa.js", "cloud.js",
+  "repetare.js", "simulare.js", "timp.js", "taste.js",
   // capitolele: se descarcă în fundal la instalare, ca să meargă offline
   "date/index.js", "date/cap1.js", "date/cap2.js", "date/cap3.js", "date/cap4.js",
   "assets/fonts/manrope-latin.woff2", "assets/fonts/manrope-latin-ext.woff2",

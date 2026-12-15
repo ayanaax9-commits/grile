@@ -1,10 +1,11 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, getDocs }
+import { getFirestore, doc, getDoc, setDoc, collection, getDocs, runTransaction }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { load, KEY, pe, emite } from "./nucleu.js";
 import { Editari } from "./date.js";
+import { stersePauzate, codeazaPauzate, decodeazaPauzate, imbinaPauzate } from "./pauzate.js";
 
 // 👉 lipește aici configurația ta din consola Firebase
 const firebaseConfig = {
@@ -36,14 +37,16 @@ const numere = (s) => (s ? s.split(",").map(Number) : []);
 
 function codeaza(r) {
   const sc = r.scor ?? (r.ok ? 1 : 0);
-  return `${r.qid}|${Math.round(sc * 1e4) / 1e4}|${lista(r.alese)}|${lista(r.ordine)}`;
+  // al cincilea câmp (opțional): secundele petrecute pe grilă
+  return `${r.qid}|${Math.round(sc * 1e4) / 1e4}|${lista(r.alese)}|${lista(r.ordine)}` + (r.t ? `|${r.t}` : "");
 }
 function decodeaza(s, ts) {
-  const [qid, sc, alese, ordine] = s.split("|");
+  const [qid, sc, alese, ordine, t] = s.split("|");
   const scor = Number(sc);
   const r = { qid, cap: qid.split("_")[0], ok: scor === 1, scor, ts: Number(ts) };
   if (alese !== undefined && (alese || ordine)) r.alese = numere(alese);
   if (ordine) r.ordine = numere(ordine);
+  if (Number(t) > 0) r.t = Number(t);
   return r;
 }
 // istoricul local -> {luna: {teste: {ts: [rânduri]}}}
@@ -64,36 +67,74 @@ const principal = () => ({
   evidentieri: load(KEY.evidentieri, {}),
   editari: load(KEY.editari, {}),
   capcane: load(KEY.capcane, []),
-  pauzate: load(KEY.pauzate, []),
+  pauzate: codeazaPauzate(load(KEY.pauzate, []), stersePauzate()),
   versiune: 2
 });
+
+// aduce în browser testele pe pauză de pe celelalte dispozitive
+function imbinaCuCloud(pauzateCloud) {
+  const inainte = JSON.stringify(load(KEY.pauzate, []));
+  const rez = imbinaPauzate({ lista: load(KEY.pauzate, []), sterse: stersePauzate() }, decodeazaPauzate(pauzateCloud));
+  const dupa = JSON.stringify(rez.lista);
+  localStorage.setItem(KEY.pauzateSterse, JSON.stringify(rez.sterse));
+  localStorage.setItem(KEY.pauzate, dupa);
+  if (dupa !== inainte) emite("pauzate");
+}
 
 // ---- trimite datele în cloud (cu mică întârziere, ca să nu scrii la fiecare literă) ----
 function pushCloud() {
   if (!user || !tras) return;
   clearTimeout(timer);
-  timer = setTimeout(async () => {
-    const uid = user.uid;
-    try {
-      // întâi lunile de istoric care s-au schimbat (de obicei doar luna curentă)
-      const luni = peLuni(load(KEY.istoric, []));
-      for (const [l, d] of Object.entries(luni)) {
-        const j = JSON.stringify(d);
-        if (ultimTrimis[l] === j) continue;
-        await setDoc(doc(db, "utilizatori", uid, "istoric", l), d);
-        ultimTrimis[l] = j;
-      }
-      // apoi documentul principal (fără istoric: așa se și mută datele vechi din el)
-      const p = principal();
-      const j = JSON.stringify(p);
-      if (j !== principalTrimis) {
-        if (j.length > 900000) console.warn("Documentul principal se apropie de limita de 1 MB (notițe/comentarii foarte multe).");
-        await setDoc(doc(db, "utilizatori", uid), { ...p, actualizat: Date.now() });
-        principalTrimis = j;
-      }
-    } catch (e) { console.error("Sincronizare eșuată", e); }
-  }, 800);
+  timer = setTimeout(trimite, 800);
 }
+async function trimite() {
+  clearTimeout(timer);
+  timer = null;
+  if (!user || !tras) return;
+  const uid = user.uid;
+  try {
+    // întâi lunile de istoric care s-au schimbat (de obicei doar luna curentă)
+    const luni = peLuni(load(KEY.istoric, []));
+    for (const [l, d] of Object.entries(luni)) {
+      const j = JSON.stringify(d);
+      if (ultimTrimis[l] === j) continue;
+      await setDoc(doc(db, "utilizatori", uid, "istoric", l), d);
+      ultimTrimis[l] = j;
+    }
+    // apoi documentul principal (fără istoric: așa se și mută datele vechi din el)
+    if (JSON.stringify(principal()) !== principalTrimis) {
+      // citim și scriem împreună: testele puse pe pauză între timp pe alt dispozitiv rămân
+      const ref = doc(db, "utilizatori", uid);
+      const j = await runTransaction(db, async (tr) => {
+        const snap = await tr.get(ref);
+        imbinaCuCloud(snap.exists() ? snap.data().pauzate : []);
+        const p = principal();
+        tr.set(ref, { ...p, actualizat: Date.now() });
+        return JSON.stringify(p);
+      });
+      if (j.length > 900000) console.warn("Documentul principal se apropie de limita de 1 MB (notițe/comentarii foarte multe).");
+      principalTrimis = j;
+    }
+  } catch (e) { console.error("Sincronizare eșuată", e); }
+}
+
+// ---- la revenirea în pagină sau pe „Test nou”: testele puse pe pauză pe alt dispozitiv ----
+let ultimaVerificare = 0;
+async function verificaPauzate() {
+  if (!user || Date.now() - ultimaVerificare < 5000) return;
+  ultimaVerificare = Date.now();
+  if (!tras) return pullCloud();
+  const uid = user.uid;
+  try {
+    const snap = await getDoc(doc(db, "utilizatori", uid));
+    if (user && user.uid === uid && snap.exists()) imbinaCuCloud(snap.data().pauzate);
+  } catch (e) { console.warn("Nu am putut verifica testele pe pauză (offline?)", e); }
+}
+pe("setup", verificaPauzate);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) verificaPauzate();
+  else if (timer) trimite(); // pleci din pagină: trimitem acum ce aștepta
+});
 
 // ---- îmbină datele din cloud cu cele locale ----
 async function pullCloud() {
@@ -142,12 +183,14 @@ async function pullCloud() {
   localStorage.setItem(KEY.editari, JSON.stringify({ ...(cloud.editari || {}), ...load(KEY.editari, {}) }));
   Editari.reaplica();
 
-  // grile capcană și teste pe pauză: câștigă varianta modificată cel mai recent
+  // teste pe pauză: se reunesc, test cu test
+  imbinaCuCloud(cloud.pauzate);
+
+  // grile capcană: câștigă varianta modificată cel mai recent
   // (cloud-ul ține minte ultima salvare de pe oricare dispozitiv)
   const modificatLocal = Number(localStorage.getItem(KEY_MODIFICAT)) || 0;
   if ((cloud.actualizat || 0) > modificatLocal) {
     if (Array.isArray(cloud.capcane)) localStorage.setItem(KEY.capcane, JSON.stringify(cloud.capcane));
-    if (Array.isArray(cloud.pauzate)) localStorage.setItem(KEY.pauzate, JSON.stringify(cloud.pauzate));
   }
 
   tras = true;
@@ -179,6 +222,7 @@ document.getElementById("login").onclick = async () => {
 onAuthStateChanged(auth, async (u) => {
   user = u;
   tras = false;
+  ultimaVerificare = Date.now(); // pullCloud de mai jos aduce oricum totul
   document.getElementById("login").textContent = u ? "Deconectare" : "Autentificare";
   document.getElementById("user-info").textContent = u ? u.displayName : "";
   if (u) await pullCloud();

@@ -311,15 +311,28 @@ function toast(msg) {
   tT = setTimeout(() => t.classList.remove("on"), 2600);
 }
 
-// ---------- în timpul testului (modul „Aflu imediat”) ----------
-// Înainte de răspuns nu se văd evidențierile (ar putea trăda răspunsul).
-// După „Verifică”, enunțul și variantele devin evidențiabile.
-function campuriTest() {
+// ---------- în timpul testului ----------
+// Înainte de răspuns nu se poate evidenția nimic (și nu se văd evidențierile, ca să nu
+// trădeze răspunsul); butonul de marker apare abia după ce ai răspuns la grilă.
+//  - „Aflu imediat”: după verificare, enunțul și variantele devin evidențiabile
+//  - „Rezultat la final”: după ce ai bifat un răspuns, enunțul devine evidențiabil
+//    (variantele rămân butoane, ca să-ți poți schimba răspunsul)
+function aRaspuns() {
+  const test = stareTest.test;
+  if (!test || test.foaie) return false;
+  if (test.checked) return true;
+  return test.mod === "final" && (test.alegeri[test.index] || []).length > 0;
+}
+function stareRaspuns() {
+  const da = aRaspuns();
+  $("view-test").classList.toggle("neraspuns", !da);
+  if (da) campEnunt();
+}
+function campEnunt() {
   const test = stareTest.test;
   const q = test && test.intrebari[test.index];
   if (!q) return;
-  const qt = $("q-text");
-  [...qt.childNodes].forEach(n => {
+  [...$("q-text").childNodes].forEach(n => {
     if (n.nodeType !== 3 || !n.textContent.trim()) return;
     const s = document.createElement("span");
     s.dataset.qid = q.id;
@@ -327,6 +340,12 @@ function campuriTest() {
     s.textContent = n.textContent;
     n.replaceWith(s);
   });
+}
+function campuriTest() {
+  const test = stareTest.test;
+  const q = test && test.intrebari[test.index];
+  if (!q) return;
+  stareRaspuns();
   document.querySelectorAll("#options .option").forEach((b, k) => {
     if (b.tagName !== "BUTTON") return;
     const d = document.createElement("div");
@@ -340,7 +359,15 @@ function campuriTest() {
   });
 }
 pe("verificat", campuriTest);
-pe("intrebare", ascunde);
+pe("intrebare", () => { ascunde(); stareRaspuns(); });
+pe("ales", stareRaspuns);
+
+// tasta H (taste.js): pornește / oprește markerul, doar dacă butonul lui e disponibil
+export function comutaMarker() {
+  if (stareTest.test && !aRaspuns()) return false;
+  seteazaMod(!modPornit);
+  return true;
+}
 // după import / sincronizare: evidențierile din pagină se redesenează
 pe("sincronizat", () => document.querySelectorAll("[data-evid]").forEach(randeaza));
 

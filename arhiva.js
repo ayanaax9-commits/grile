@@ -1,7 +1,7 @@
 // Arhiva: toate grilele, într-o singură listă, cu căutare și filtre.
-// Pe fiecare grilă: ★, evidențiere cu notițe, comentariu și editarea grilei.
-import { $, esc, load, LITERE, KEY, ecran, arata } from "./nucleu.js";
-import { capitole, incarcat, toate, dupaId, asiguraToate, greseliRecente, imgHTML, reviewHTML, Editari, eroareIncarcare } from "./date.js";
+// Pe fiecare grilă: ★, evidențiere cu notițe și comentariu.
+import { $, esc, load, KEY, ecran, arata } from "./nucleu.js";
+import { capitole, incarcat, toate, asiguraToate, greseliRecente, imgHTML, reviewHTML, eroareIncarcare } from "./date.js";
 import { Evid } from "./evidentiere.js";
 import { stilizeaza } from "./capcane.js";
 
@@ -14,7 +14,7 @@ sec.hidden = true;
 sec.innerHTML = `
   <div class="page-head">
     <h1>Arhivă</h1>
-    <p class="lead">Toate grilele, una sub alta. Evidențiezi text și pui notițe cu butonul de lângă ★, iar cu „Editează” corectezi o grilă.</p>
+    <p class="lead">Toate grilele, una sub alta. Evidențiezi text și pui notițe cu butonul de lângă ★.</p>
   </div>
   <div class="arch-bar">
     <div class="arch-bar-row">
@@ -28,7 +28,6 @@ sec.innerHTML = `
         <button class="chip-btn" data-f="neincercate">Neîncercate</button>
         <button class="chip-btn" data-f="note">Cu notițe</button>
         <button class="chip-btn" data-f="capcane">Capcană</button>
-        <button class="chip-btn" data-f="editate">Editate</button>
       </div>
       <label class="arch-toggle"><input type="checkbox" id="arch-rasp" class="switch" checked><span>Răspunsuri</span></label>
     </div>
@@ -48,7 +47,6 @@ async function intraArhiva() {
 }
 
 let filtru = "toate";
-const editare = new Set(); // grilele deschise pentru editare
 
 $("arch-cap").innerHTML = `<option value="">Toate capitolele</option>` +
   capitole.map((c, i) => `<option value="${esc(c.id)}">Capitolul ${i + 1}: ${esc(c.nume)}</option>`).join("");
@@ -74,45 +72,17 @@ function eticheta(s) {
   return `<span class="st st-bad">Greșită · ${ori}</span>`;
 }
 
-const ICO_EDIT = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg>`;
-
 function cardHTML(q, st, coment) {
-  const ed = Editari.esteEditata(q.id);
   const nrNote = Evid.pentru(q.id).filter(h => h.nota).length;
-  const head = `<div class="arch-head">
+  return `<div class="arch-head">
       <span class="arch-nr">${esc(q.cap.replace("cap", "C"))}·${q.nr}</span>
       ${eticheta(st)}
-      ${ed ? `<span class="st st-ed">Editată</span>` : ""}
       ${nrNote ? `<span class="st st-note">${nrNote} ${nrNote === 1 ? "notiță" : "notițe"}</span>` : ""}
-      <button class="ghost small arch-edit" data-edit="${esc(q.id)}">${ICO_EDIT}<span>${editare.has(q.id) ? "Închide" : "Editează"}</span></button>
-    </div>`;
-  if (editare.has(q.id)) return head + formHTML(q);
-  return head + `
+    </div>
     <p class="arch-q"><strong><button class="mark-btn" data-mark="${esc(q.id)}"></button><span data-qid="${esc(q.id)}" data-camp="text">${esc(q.text)}</span></strong></p>
     ${imgHTML(q).replace("<img ", '<img loading="lazy" ')}
     ${reviewHTML(q, q.raspunsuri.map((_, i) => i))}
     <textarea data-qid="${esc(q.id)}" placeholder="Comentariu">${esc(coment[q.id] || "")}</textarea>`;
-}
-
-function formHTML(q) {
-  const ed = Editari.esteEditata(q.id);
-  return `<div class="arch-form" data-form="${esc(q.id)}">
-    <label class="field"><span class="field-label">Enunț</span>
-      <textarea class="af-text" rows="3">${esc(q.text)}</textarea></label>
-    <p class="field-label">Variante <span class="muted">· bifează răspunsurile corecte</span></p>
-    ${q.raspunsuri.map((r, i) => `
-      <div class="af-row">
-        <label class="af-ok" title="Răspuns corect"><input type="checkbox" class="af-c" value="${i}" ${q.corecte.includes(i) ? "checked" : ""}><b>${LITERE[i]}</b></label>
-        <textarea class="af-r" rows="2" data-i="${i}">${esc(r)}</textarea>
-      </div>`).join("")}
-    <p class="error af-err" role="alert"></p>
-    <div class="btn-row">
-      <button class="primary af-save">Salvează</button>
-      <button class="ghost af-cancel">Anulează</button>
-      ${ed ? `<button class="danger af-orig">Revino la original</button>` : ""}
-    </div>
-    <p class="hint">Modificările se văd peste tot pe site (teste, statistici). Originalul din culegere rămâne neatins și poți reveni oricând la el.</p>
-  </div>`;
 }
 
 function filtrate() {
@@ -127,7 +97,6 @@ function filtrate() {
     if (filtru === "gresite" && !gres.has(q.id)) return false;
     if (filtru === "neincercate" && st[q.id]) return false;
     if (filtru === "capcane" && !capcane.has(q.id)) return false;
-    if (filtru === "editate" && !(Editari.esteEditata(q.id))) return false;
     if (filtru === "note" && !(Evid.pentru(q.id).some(h => h.nota)) && !coment[q.id]) return false;
     if (cauta) {
       const note = Evid.pentru(q.id).map(h => h.nota).join(" ");
@@ -153,13 +122,6 @@ function renderArhiva() {
 
 const stele = (el) => el.querySelectorAll(".mark-btn").forEach(stilizeaza);
 
-function rerandaCard(qid) {
-  const el = document.getElementById("g-" + qid);
-  if (!el) return;
-  el.innerHTML = cardHTML(dupaId[qid], stari()[qid], load(KEY.coment, {}));
-  stele(el);
-}
-
 let tCaut = 0;
 $("arch-q").addEventListener("input", () => { clearTimeout(tCaut); tCaut = setTimeout(renderArhiva, 180); });
 $("arch-cap").onchange = renderArhiva;
@@ -171,59 +133,6 @@ sec.querySelector(".arch-filters").addEventListener("click", (e) => {
   sec.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("on", x === b));
   renderArhiva();
 });
-
-$("arch-list").addEventListener("click", (e) => {
-  const eb = e.target.closest("[data-edit]");
-  if (eb) {
-    const id = eb.dataset.edit;
-    editare.has(id) ? editare.delete(id) : editare.add(id);
-    rerandaCard(id);
-    if (editare.has(id)) document.querySelector(`#g-${CSS.escape(id)} .af-text`)?.focus();
-    return;
-  }
-  const form = e.target.closest("[data-form]");
-  if (!form) return;
-  const qid = form.dataset.form;
-  if (e.target.closest(".af-cancel")) { editare.delete(qid); rerandaCard(qid); return; }
-  if (e.target.closest(".af-orig")) {
-    if (!confirm("Revii la textul original al grilei? Modificările tale se pierd.")) return;
-    const inainte = { ...dupaId[qid], raspunsuri: [...dupaId[qid].raspunsuri] };
-    Editari.revino(qid);
-    curataEvidentieri(qid, inainte);
-    editare.delete(qid);
-    rerandaCard(qid);
-    return;
-  }
-  if (e.target.closest(".af-save")) {
-    const text = form.querySelector(".af-text").value.trim();
-    const raspunsuri = [...form.querySelectorAll(".af-r")].map(t => t.value.trim());
-    const corect = [...form.querySelectorAll(".af-c:checked")].map(c => parseInt(c.value, 10));
-    const err = form.querySelector(".af-err");
-    if (!text) return err.textContent = "Enunțul nu poate fi gol.";
-    if (raspunsuri.some(r => !r)) return err.textContent = "Completează toate variantele.";
-    if (!corect.length) return err.textContent = "Bifează cel puțin un răspuns corect.";
-    const q = dupaId[qid];
-    const inainte = { text: q.text, raspunsuri: [...q.raspunsuri] };
-    const schimbate = campuriSchimbate(inainte, { text, raspunsuri });
-    const cuEvid = Evid.pentru(qid).filter(h => schimbate.includes(h.camp));
-    if (cuEvid.length && !confirm(`Ai ${cuEvid.length === 1 ? "o evidențiere" : cuEvid.length + " evidențieri"} pe textul pe care l-ai schimbat. Se vor șterge. Continui?`)) return;
-    Editari.salveaza(qid, { text, raspunsuri, corect });
-    if (schimbate.length) Evid.stergeCampuri(qid, schimbate);
-    editare.delete(qid);
-    rerandaCard(qid);
-  }
-});
-
-function campuriSchimbate(a, b) {
-  const c = [];
-  if (a.text !== b.text) c.push("text");
-  a.raspunsuri.forEach((r, i) => { if (r !== b.raspunsuri[i]) c.push("r" + i); });
-  return c;
-}
-function curataEvidentieri(qid, inainte) {
-  const s = campuriSchimbate(inainte, dupaId[qid]);
-  if (s.length) Evid.stergeCampuri(qid, s);
-}
 
 // deschide arhiva la o anumită grilă (din profil)
 export async function deschideInArhiva(qid) {
