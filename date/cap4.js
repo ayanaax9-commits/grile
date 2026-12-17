@@ -104,7 +104,7 @@ adaugaIntrebari("cap4", "Organe de simț",
       "Sunt asociate cu sistemul nervos strict din punct de vedere funcțional, fiind rezultatul unor sisteme independente structural",
       "Nu prezintă asociere funcțională cu sistemul nervos, fiind doar structural legate de acesta, dar acționând independent",
       "Receptorii specializați pentru fiecare simț fac posibil răspunsul organelor de simț la diferiți stimuli",
-      "Simțurile și organele care le deservesc depind de sistemul nervos, care va asigură interpretarea conștientă a modificărilor percepute"
+      "Simțurile și organele care le deservesc depind de sistemul nervos, care va asigura interpretarea conștientă a modificărilor percepute"
     ],
     "corect": [0, 3, 4]
   },
@@ -113,7 +113,7 @@ adaugaIntrebari("cap4", "Organe de simț",
     "text": "Selectați afirmațiile adevărate referitoare la interpretările și proiecțiile corticale ale diferitelor simțuri:",
     "raspunsuri": [
       "Imaginile vizuale sunt proiectate și interpretate la nivelul lobilor occipitali ai emisferelor cerebelului",
-      "La nivelul lobilor occipitali ai emisferelor cerebrale se află cortexul vizual, unde ajung ȘI sunt interpretate imaginile provenite de la retină",
+      "La nivelul lobilor occipitali ai emisferelor cerebrale se află cortexul vizual, unde ajung și sunt interpretate imaginile provenite de la retină",
       "În lobul temporal, în profunzimea acestuia, se află sediul memoriei gustative și olfactive",
       "În cortexul lobilor parietali se află ariile auditive majore (în vecinătatea ariilor motorii)",
       "Ariile senzoriale ale emisferelor cerebrale sunt răspunzătoare pentru senzații (lobii occipitali, pentru senzațiile vizuale, lobii temporali pentru cele auditive)"
@@ -268,7 +268,7 @@ adaugaIntrebari("cap4", "Organe de simț",
     "id": "cap4_23",
     "text": "Alegeți dintre cele de mai jos acele asocieri de câte două afirmații referitoare la structurile accesorii ale ochiului, în care prima este adevărată și a doua este falsă:",
     "raspunsuri": [
-      "Stratul cel mai intern al globului ocular este reprezentat de retină. Pleoapele sunt căptușite pc partea internă de o membrană seroasă, denumită conjunctivă",
+      "Stratul cel mai intern al globului ocular este reprezentat de retină. Pleoapele sunt căptușite pe partea internă de o membrană seroasă, denumită conjunctivă",
       "Pleoapele protejează porțiunea posterioară a ochiului. Aparatul lacrimal conține glande denumite procese ciliare, care produc lacrimile",
       "Sprâncenele sunt structuri accesorii ale ochiului care oferă protecție împotriva pătrunderii corpilor străini în ochi prin pupilă. Din structurile accesorii ale ochiului fac parte sprâncenele, pleoapele, genele, conjunctiva, umoarea apoasă și aparatul lacrimal",
       "Pleoapele sunt căptușite pe partea internă de conjunctivă. Conjunctiva se răsfrânge de pe partea internă a pleoapelor și acoperă în totalitate globul ocular",
@@ -570,7 +570,7 @@ adaugaIntrebari("cap4", "Organe de simț",
     "raspunsuri": [
       "Irisul conține în structura lui mușchi neted, dispus în două straturi (mușchiul constrictor al pupilei și mușchiul dilatator al pupilei)",
       "Pupila este un orificiu situat posterior de iris și de cristalin",
-      "Micșorarea pupilei este un efect al inervației parasimpatice ȘI se realizează de către mușchiul constrictor al pupilei",
+      "Micșorarea pupilei este un efect al inervației parasimpatice și se realizează de către mușchiul constrictor al pupilei",
       "Irisul conține pigmenții care conferă culoarea ochilor",
       "Atunci când lumina este slabă, pupila își mărește diametrul (efect al inervației parasimpatice)"
     ],
@@ -739,7 +739,7 @@ adaugaIntrebari("cap4", "Organe de simț",
       "Corneea intervine în focalizarea luminii pe retină",
       "Sclera protejează ochiul și pe ea se atașează mușchii intrinseci ai ochiului",
       "Cristalinul face parte dintre mediile refractare și are rol important în acomodare",
-      "Insul și pupila refractă lumina",
+      "Irisul și pupila refractă lumina",
       "Umorile apoasă și vitroasă mențin presiunea intraoculară"
     ],
     "corect": [0, 2, 4]
@@ -784,7 +784,7 @@ adaugaIntrebari("cap4", "Organe de simț",
     "id": "cap4_66",
     "text": "Referitor la retină și structura acesteia este adevărat că:",
     "raspunsuri": [
-      "Este formată din coroidă, corp ciliar ȘI 1r1s",
+      "Este formată din coroidă, corp ciliar și iris",
       "Este fotoefectoare, recepționând stimulii luminoși",
       "Prezintă un strat intern — retina propriu-zisă",
       "Conține în structura ei diferite tipuri de neuroni (receptori, bipolari, multipolari)",
@@ -824,7 +824,7 @@ adaugaIntrebari("cap4", "Organe de simț",
       "Discul optic, locul de origine al primului nerv cranian (nervul oculomotor)",
       "Pata oarbă, denumită astfel pentru că nu conține fotoreceptori",
       "Foveea centrală, care conține celule cu bastonașe",
-      "Macula lutea, care conține în centrul e: foveea centrală"
+      "Macula lutea, care conține în centrul ei foveea centrală"
     ],
     "corect": [0, 2, 4]
   },
@@ -836,7 +836,7 @@ adaugaIntrebari("cap4", "Organe de simț",
       "Neuronii multipolari, formând al treilea strat de neuroni al retinei propriu-zise",
       "Celulele cu conuri, în număr de 6-7 milioane",
       "Celulele cu bastonașe, care nu conțin rodopsină",
-      "Neuronii receptori bipolar"
+      "Neuronii receptori bipolari"
     ],
     "corect": [0, 1, 2]
   },
@@ -1156,8 +1156,8 @@ adaugaIntrebari("cap4", "Organe de simț",
     "id": "cap4_97",
     "text": "Care dintre afirmațiile de mai jos referitoare la declanșarea, transmiterea și inter-pretarea senzației de gust sunt adevărate:",
     "raspunsuri": [
-      "Pentru declanșarea senzației de gust nu este necesară pătrunderea moleculelor în porii gustativ: ai papilelor",
-      "Declanșarea senzație: de gust are loc când moleculele pătrund în porii gustativi ai papilelor",
+      "Pentru declanșarea senzației de gust nu este necesară pătrunderea moleculelor în porii gustativi ai papilelor",
+      "Declanșarea senzației de gust are loc când moleculele pătrund în porii gustativi ai papilelor",
       "După ce au pătruns în porii gustativi, moleculele diferitelor substanțe dizolvate stimulează celulele de susținere ale mugurilor gustativi",
       "Celulele gustative generează și transmit impulsuri nervoase de-a lungul fibrelor senzoriale către ramuri ale nervilor VII și IX",
       "Interpretarea stimulilor gustativi are loc în lobul parietal al emisferelor cerebrale"
@@ -1166,7 +1166,7 @@ adaugaIntrebari("cap4", "Organe de simț",
   },
   {
     "id": "cap4_98",
-    "text": "Referitor conducerea nervoasă stimulilor gustativi, adevărate următoarele:",
+    "text": "Referitor la conducerea nervoasă a stimulilor gustativi, sunt adevărate următoarele:",
     "raspunsuri": [
       "Impulsurile nervoase trec prin mezencefal, unde nervii fac sinapsă cu neuronii ce duc spre talamus",
       "Impulsurile nervoase trec prin bulb, unde nervii fac sinapsă cu neuronii care transmit impulsurile spre talamus",
@@ -1219,7 +1219,7 @@ adaugaIntrebari("cap4", "Organe de simț",
       "Celulele de susținere din mugurii gustativi sunt stimulate de moleculele care pătrund prin porii gustativi",
       "Fibrele nervoase ale nervilor facial și glosofaringian primesc impulsurile generate în celulele gustative",
       "Din bulbul olfactiv impulsurile gustative ajung în tractul olfactiv și de aici în cortexul olfactiv",
-      "Neuronii din talamus transportă impulsurile către emisferele cerebrale (lobii parietal)",
+      "Neuronii din talamus transportă impulsurile către emisferele cerebrale (lobii parietali)",
       "Lobul parietal este locul unde stimulii gustativi sunt interpretați"
     ],
     "corect": [1, 3, 4]
@@ -1253,7 +1253,7 @@ adaugaIntrebari("cap4", "Organe de simț",
     "text": "Despre simțul gustului se poate afirma că:",
     "raspunsuri": [
       "Impulsurile gustative sunt transmise la encefal prin nervii cranieni trigemen V și facial",
-      "Impulsurile gustative sunt transmise la encefal prin nervii cranieni facial și glosofaringian (VII și LX)",
+      "Impulsurile gustative sunt transmise la encefal prin nervii cranieni facial și glosofaringian (VII și IX)",
       "Mugurii gustativi sunt formațiuni receptoare dispuse pe suprafața ventrală a limbii, în exteriorul papilelor gustative",
       "Papilele conțin muguri gustativi la baza lor",
       "Partea posterioară a limbii este sensibilă la gustul dulce și nu percepe gustul amar"
@@ -1506,7 +1506,7 @@ adaugaIntrebari("cap4", "Organe de simț",
     "raspunsuri": [
       "Conține cohleea, în interiorul căreia se află un lichid numit perilimfă",
       "Comunică cu orofaringele prin intermediul trompei lui Eustachio",
-      "Conține un lanț de trei oscioare: ciocanul, nicovala și scărița (malleus, incus și stapes)",
+      "Conține un lanț de trei oscioareiciocanul, nicovala și scărița (malleus, incus și stapes)",
       "Comunică cu urechea internă prin intermediul ferestrei rotunde, aflată în contact cu capătul proximal al scăriței",
       "Este separată de urechea externă prin timpan"
     ],
@@ -1938,7 +1938,7 @@ adaugaIntrebari("cap4", "Organe de simț",
     "text": "Alegeți răspunsurile corecte referitoare la anatomia unor structuri care deservesc unele dintre simțurile primare:",
     "raspunsuri": [
       "Structurile accesorii ale ochiului includ aparatul lacrimal, format din glandele lacrimale (glande exocrine)",
-      "Peretele globului ocular are trei straturi sau învelișuri, toate de natură epitelială, bogat vascularizate Și inervate",
+      "Peretele globului ocular are trei straturi sau învelișuri, toate de natură epitelială, bogat vascularizate și inervate",
       "În structura chimică a pigmentului rodopsina se regăsește un derivat al vitaminei A",
       "Pavilionul urechii, orificiul auditiv extern și canalul auditiv extern formează urechea externă, una dintre componentele organului auzului",
       "Mugurii gustativi sunt localizați pe suprafața dorsală a limbii, în protuberanțe mici, denumite papile"
