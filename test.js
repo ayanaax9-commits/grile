@@ -236,6 +236,14 @@ export function finish() {
   const total = rezultate.length;
   $("score").textContent = `${fmt(puncte)} / ${total}`;
   $("score-sub").textContent = `${Math.round(puncte / total * 100)}% · ${total === 1 ? "o întrebare" : total + " întrebări"}`;
+  // aceeași regulă ca în scor(): 1 = corectă, 0 = greșită (inclusiv fără răspuns), între 0 și 1 = parțială
+  const nrCorecte = rezultate.filter(r => r.p === 1).length;
+  const nrGresite = rezultate.filter(r => r.p === 0).length;
+  const nrPartiale = rezultate.filter(r => r.p > 0 && r.p < 1).length;
+  $("score-tally").innerHTML =
+    `<span class="${nrCorecte ? "ok" : "zero"}"><strong>${nrCorecte}</strong> ${nrCorecte === 1 ? "corectă" : "corecte"}</span>` +
+    `<span class="${nrGresite ? "bad" : "zero"}"><strong>${nrGresite}</strong> ${nrGresite === 1 ? "greșită" : "greșite"}</span>` +
+    `<span class="${nrPartiale ? "partial" : "zero"}"><strong>${nrPartiale}</strong> ${nrPartiale === 1 ? "parțială" : "parțiale"}</span>`;
 
   // pe capitole
   const perCap = {};

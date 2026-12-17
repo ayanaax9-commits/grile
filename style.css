@@ -310,6 +310,9 @@ button.mark-btn:hover, button.mark-btn.on { color: var(--star); }
 /* results: mistakes as a list, not cards in cards */
 #wrong-list .card { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 24px 0; margin: 0; }
 .score-sub { color: var(--text-2); font-size: 1.0625rem; margin-top: 4px; }
+.score-tally { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 1.0625rem; margin-top: 8px; }
+.score-tally .zero { color: var(--text-3); }
+.score-tally strong { font-weight: 700; font-variant-numeric: tabular-nums; }
 .verdict-ico { width: 14px; height: 14px; vertical-align: -2px; }
 
 @media (min-width: 900px) { .q-text { font-size: 1.5rem; } }
