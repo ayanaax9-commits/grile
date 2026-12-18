@@ -204,6 +204,8 @@ input.switch:checked::after { background: var(--surface); }
 .avail b { font-size: 1.25rem; }
 #view-test .action-bar-in { justify-content: flex-end; }
 #view-test #pause { margin-right: auto; }
+/* „Următoarea” e cu 8px mai înalt decât „Pauză”: bara rămâne la aceeași înălțime când apare */
+#view-test #next { margin-block: -4px; }
 
 /* ---------- Test ---------- */
 .test-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }

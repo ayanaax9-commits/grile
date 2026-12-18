@@ -84,3 +84,8 @@ textarea.hl-ta { margin: 0; width: min(320px, calc(100vw - 32px)); min-height: 9
 
 /* în test, markerul apare doar după verificare (modul „Aflu imediat”) */
 #view-test.neraspuns .hl-btn { display: none; }
+/* în test, markerul stă în afara rândului de text, ca enunțul să nu se miște când apare:
+   deasupra steluței pe ecrane înguste, în stânga ei când e loc */
+#q-text { position: relative; }
+#q-text .hl-btn { position: absolute; left: 0; top: -28px; margin: 0; }
+@media (min-width: 900px) { #q-text .hl-btn { left: -30px; top: 5px; } }
