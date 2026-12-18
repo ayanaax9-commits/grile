@@ -313,15 +313,12 @@ function toast(msg) {
 
 // ---------- în timpul testului ----------
 // Înainte de răspuns nu se poate evidenția nimic (și nu se văd evidențierile, ca să nu
-// trădeze răspunsul); butonul de marker apare abia după ce ai răspuns la grilă.
-//  - „Aflu imediat”: după verificare, enunțul și variantele devin evidențiabile
-//  - „Rezultat la final”: după ce ai bifat un răspuns, enunțul devine evidențiabil
-//    (variantele rămân butoane, ca să-ți poți schimba răspunsul)
+// trădeze răspunsul). Butonul de marker apare doar în „Aflu imediat”, după ce grila
+// a fost verificată: atunci enunțul și variantele devin evidențiabile.
+// În „Rezultat la final” se evidențiază abia pe rezultate și în arhivă.
 function aRaspuns() {
   const test = stareTest.test;
-  if (!test || test.foaie) return false;
-  if (test.checked) return true;
-  return test.mod === "final" && (test.alegeri[test.index] || []).length > 0;
+  return !!test && !test.foaie && !!test.checked;
 }
 function stareRaspuns() {
   const da = aRaspuns();
