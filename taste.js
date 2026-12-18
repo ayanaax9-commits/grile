@@ -1,12 +1,12 @@
 // Taste rapide în timpul testului (pe calculator):
-//   A–E    bifează / debifează varianta
-//   Enter  verifică sau trece la următoarea
-//   M      marchează grila capcană (★)
-//   H      pornește / oprește markerul (doar după ce ai răspuns la grilă)
+//   C V B N M  bifează / debifează variantele A, B, C, D, E
+//   Enter      verifică sau trece la următoarea
+//   S          marchează grila capcană (★)
+//   H          pornește / oprește markerul (doar după verificare, în „Aflu imediat”)
 import { $, ecranCurent } from "./nucleu.js";
 import { comutaMarker } from "./evidentiere.js";
 
-const LITERE = "abcdef";
+const LITERE = "cvbnm"; // C=A, V=B, B=C, N=D, M=E
 
 document.addEventListener("keydown", (e) => {
   if (ecranCurent() !== "test") return;
@@ -27,7 +27,7 @@ document.addEventListener("keydown", (e) => {
     if (b && !b.disabled) { e.preventDefault(); b.click(); }
     return;
   }
-  if (k === "m") {
+  if (k === "s") {
     const st = $("q-text").querySelector(".mark-btn");
     if (st) { e.preventDefault(); st.click(); }
     return;
@@ -41,6 +41,6 @@ document.addEventListener("keydown", (e) => {
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const p = document.createElement("p");
   p.className = "taste-hint";
-  p.innerHTML = `<kbd>A</kbd>–<kbd>E</kbd> variantă · <kbd>Enter</kbd> următoarea · <kbd>M</kbd> capcană · <kbd>H</kbd> marker, după răspuns`;
+  p.innerHTML = `<kbd>C</kbd> <kbd>V</kbd> <kbd>B</kbd> <kbd>N</kbd> <kbd>M</kbd> variantele A–E · <kbd>Enter</kbd> următoarea · <kbd>S</kbd> capcană · <kbd>H</kbd> marker, după verificare`;
   $("q-nr").after(p);
 }
